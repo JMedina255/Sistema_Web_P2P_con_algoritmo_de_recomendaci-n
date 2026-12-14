@@ -1,0 +1,101 @@
+@startuml
+title Secuencia a Nivel de Código 01: Autenticación 2FA OTP y Login Federado Google\n(CUS-001 / RF01 / RN-01)
+
+autonumber
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam sequenceMessageAlign left
+
+actor "Usuario Institucional" as U
+participant "LoginOtpView.tsx" as UI
+participant "authService.ts\n& AuthContext.tsx" as FE
+participant "endpoints/auth.py\n(/api/v1/auth)" as EP
+participant "schemas/auth.py\n& core/identity.py" as SCH
+participant "AuthService\n(auth_service.py)" as SVC
+participant "EmailService /\nGoogle OAuth2" as EXT
+participant "RoleService &\ncore/security.py" as SEC
+database "PostgreSQL 16\n(Supabase)" as DB
+
+== Flujo A: Solicitud y Reenvío de Código OTP (2FA) ==
+U -> UI : Ingresa correo @virtual.upt.pe / @upt.pe\ny pulsa "Continuar con Código OTP"
+UI -> UI : handleRequestOtp()\nValida sufijo @virtual.upt.pe o @upt.pe
+UI -> FE : authService.requestOtp(email)
+FE -> EP : POST /api/v1/auth/otp/request\n{ email }
+EP -> SCH : OtpRequestSchema -> validate_upt_email(v)\nregex ^[a-zA-Z0-9._%+-]+@(virtual\\.upt\\.pe|upt\\.pe)$
+alt Dominio no institucional o formato inválido
+  SCH --> FE : 422 Unprocessable Entity
+end
+EP -> SVC : AuthService.request_otp(db, payload.email, client_ip)
+SVC -> DB : INSERT INTO auth_rate_limits (key='ip:...'\ny 'email:...') ON CONFLICT DO UPDATE\nRETURNING count, window_expires_at
+alt Límite IP o email excedido
+  SVC --> FE : 429 Too Many Requests\n(IP_RATE_LIMIT_EXCEEDED / EMAIL_RATE_LIMIT_EXCEEDED)
+end
+SVC -> DB : SELECT * FROM auth_challenges\nWHERE email=:e AND consumed=FALSE\nORDER BY created_at DESC LIMIT 1
+alt Cooldown activo (now < resend_available_at)
+  SVC --> FE : 429 Too Many Requests (COOLDOWN_ACTIVE)
+end
+SVC -> SVC : secrets.randbelow(1_000_000) -> code 6 dígitos\ncode_salt = secrets.token_hex(16)\ncode_hash = hash_otp(code, code_salt) [SHA-256]\nid_challenge = uuid4().hex
+SVC -> DB : UPDATE auth_challenges SET consumed=TRUE WHERE email=:e\nINSERT INTO auth_challenges (id_challenge, email, code_hash,\ncode_salt, expires_at=now+5m, resend_available_at=now+60s)
+opt APP_ENV == "development"
+  SVC -> SVC : print("[AUTH DEV] >>> CÓDIGO OTP EMITIDO...", flush=True)
+end
+opt settings.SMTP_ENABLED == True
+  SVC -> EXT : EmailService.send_otp_email(email, code, expires_minutes=5)\nSMTP :587 STARTTLS
+  alt Fallo SMTP
+    EXT --> SVC : SMTPException
+    SVC --> FE : 502 Bad Gateway (EMAIL_DISPATCH_FAILED)
+  end
+end
+SVC --> EP : OtpRequestResponse { challengeId, expiresInSeconds:300,\nresendAvailableInSeconds:60, mockCodeHint }
+EP --> FE : 200 OK (JSON)
+FE --> UI : Cambia vista a ingreso de 6 dígitos (challengeId)
+
+opt Reenvío explícito de OTP
+  U -> UI : Pulsa "Reenviar código"
+  UI -> FE : authService.resendOtp(challengeId)
+  FE -> EP : POST /api/v1/auth/otp/resend { challengeId }
+  EP -> SVC : AuthService.resend_otp(db, challenge_id, client_ip)
+  SVC -> DB : Valida auth_challenges (no consumido, cooldown vencido)\nGenera nuevo code_hash/salt y actualiza expires_at
+  SVC -> EXT : EmailService.send_otp_email(...)
+  SVC --> FE : 200 OK (nuevo resendAvailableInSeconds)
+end
+
+== Flujo B: Verificación de OTP y Emisión de JWT HS256 ==
+U -> UI : Ingresa código OTP de 6 dígitos
+UI -> FE : authService.verifyOtp(challengeId, otp)
+FE -> EP : POST /api/v1/auth/otp/verify\n{ challengeId, otp }
+EP -> SVC : AuthService.verify_otp(db, challenge_id, otp, client_ip)
+SVC -> DB : Rate limit 'verify:ip:...' en auth_rate_limits\nSELECT * FROM auth_challenges WHERE id_challenge=:id
+alt Challenge inexistente / ya usado / expirado / attempts >= 5
+  SVC --> FE : 404 CHALLENGE_NOT_FOUND | 400 CHALLENGE_EXPIRED |\n403 CHALLENGE_LOCKED
+end
+SVC -> SVC : hmac.compare_digest(hash_otp(otp, salt), code_hash)
+alt OTP incorrecto
+  SVC -> DB : UPDATE auth_challenges SET attempts = attempts + 1
+  SVC --> FE : 400 Bad Request (INVALID_OTP, remainingAttempts)
+end
+SVC -> DB : UPDATE auth_challenges SET consumed = TRUE
+SVC -> SEC : RoleService.get_user_roles(db, clean_email)\nparse_student_email(clean_email) -> codigo_estudiante
+SEC -> DB : SELECT rol.nombre_rol FROM roles JOIN usuario_roles\nWHERE email IN (alias) AND activo=TRUE
+SVC -> SEC : create_access_token(sub=clean_email, roles=roles, role=primary)\nJWT HS256 (exp=8h)
+SVC --> EP : OtpVerifyResponse { accessToken, tokenType:"bearer",\nemail, roles, role, codigo_estudiante }
+EP --> FE : 200 OK (JSON)
+FE -> FE : AuthContext.login(tokenData)\nGuarda JWT en localStorage y consulta consentService.getConsentStatus()
+FE --> UI : Redirige a pestaña inicial según rol activo
+
+== Flujo C: Autenticación Federada con Google Identity ==
+U -> UI : Pulsa botón Google Identity (GSI)
+UI -> EXT : Google Sign-In OAuth 2.0 -> obtiene id_token
+UI -> FE : authService -> POST /api/v1/auth/google { id_token }
+FE -> EP : login_with_google(GoogleAuthRequest, db)
+EP -> SVC : AuthService.verify_google_token(db, payload.id_token)
+SVC -> EXT : id_token.verify_oauth2_token(token, Request(), GOOGLE_CLIENT_ID)
+alt Token inválido, aud mismatch o dominio != @virtual.upt.pe/@upt.pe
+  SVC --> FE : 401 INVALID_AUDIENCE / GOOGLE_AUTH_FAILED |\n403 NON_UPT_DOMAIN
+end
+SVC -> DB : Upsert PerfilAcademico si no existe\nConsulta RoleService.get_user_roles(db, email)
+SVC -> SEC : create_access_token(sub=email, roles=roles, role=primary)
+SVC --> FE : 200 OK { accessToken, email, roles, role }
+@enduml

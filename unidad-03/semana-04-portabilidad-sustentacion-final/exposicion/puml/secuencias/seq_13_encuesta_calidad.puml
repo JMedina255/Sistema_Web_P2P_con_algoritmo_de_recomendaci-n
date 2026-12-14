@@ -1,0 +1,67 @@
+@startuml
+title Secuencia a Nivel de Código 13: Encuesta de Calidad Post-Mentoría (Ventana 24 h)\n(CUS-012 / RF20 / RN-12 / RN-13)
+
+autonumber
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam sequenceMessageAlign left
+
+actor "Estudiante Asistente" as STU
+participant "StudentBookingsView.tsx &\nPostSessionSurveyModal.tsx" as UI
+participant "surveyService.ts" as FE
+participant "endpoints/survey.py\n(/api/v1/sessions)" as EP
+participant "SurveyService\n(survey_service.py)" as SSVC
+database "PostgreSQL 16\n(sesiones_mentoria,\nasistencias_sesion,\nencuestas_calidad)" as DB
+
+== 1. Verificación de Elegibilidad y Ventana de 24 Horas ==
+STU -> UI : En "Mis reservas" pulsa "Evaluar Mentoría" sobre sesión ASISTIDA
+UI -> FE : surveyService.getSurveyStatus(sessionId)
+FE -> EP : GET /api/v1/sessions/{id_sesion}/survey\nAuthorization: Bearer <JWT Mentoreado>
+EP -> SSVC : SurveyService.get_survey_status(db, session_id, caller_email, now_utc)
+SSVC -> DB : SELECT * FROM sesiones_mentoria WHERE id_sesion = :id\nSELECT * FROM asistencias_sesion WHERE id_sesion=:id AND estudiante_email=:e\nSELECT * FROM encuestas_calidad WHERE id_sesion=:id AND estudiante_email=:e
+SSVC -> SSVC : s_end = fecha_inicio + duracion_minutos\ndeadline = s_end + 24 horas\nwindow_open = (not cancelled) AND (s_end <= now_utc <= deadline)
+SSVC --> EP : SurveyStatusResponse { attended, already_submitted, window_open, deadline }
+EP --> FE : 200 OK (JSON)
+FE --> UI : Abre PostSessionSurveyModal (4 dimensiones 1..5 estrellas + comentarios)
+
+== 2. Envío y Persistencia de Evaluación 5 Estrellas ==
+STU -> UI : Califica (calificacion_general, dominio_tema,\nclaridad_explicacion, puntualidad) y pulsa "Enviar Evaluación"
+UI -> UI : handleSubmit() (valida 4 dimensiones entre 1 y 5)
+UI -> FE : surveyService.submitSurvey(sessionId, payload)
+FE -> EP : POST /api/v1/sessions/{id_sesion}/survey\nAuthorization: Bearer <JWT Mentoreado>\n{ calificacion_general, dominio_tema, claridad_explicacion,\n  puntualidad, comentarios }
+EP -> SSVC : SurveyService.create_survey(db, session_id, payload, caller_email, now_utc)
+
+SSVC -> DB : BEGIN TRANSACTION\nSELECT * FROM sesiones_mentoria WHERE id_sesion = :id FOR UPDATE
+alt Sesión inexistente o cancelada
+  SSVC --> FE : 404 NOT_FOUND | 400 INVALID_SESSION_STATE
+end
+
+SSVC -> DB : SELECT * FROM asistencias_sesion\nWHERE id_sesion=:id AND estudiante_email=:e AND asistio=TRUE
+alt Sin registro de asistencia verificada (RN-12)
+  SSVC -> DB : ROLLBACK
+  SSVC --> FE : 403 Forbidden (ATTENDANCE_REQUIRED)
+end
+
+SSVC -> SSVC : Verifica ventana perentoria RN-13:\ns_end <= now_utc <= s_end + 24h
+alt Sesión aún no concluye
+  SSVC -> DB : ROLLBACK
+  SSVC --> FE : 400 Bad Request (SURVEY_WINDOW_NOT_OPEN)
+else Plazo de 24 horas vencido
+  SSVC -> DB : ROLLBACK
+  SSVC --> FE : 400 Bad Request (SURVEY_WINDOW_EXPIRED)
+end
+
+SSVC -> DB : SELECT * FROM encuestas_calidad\nWHERE id_sesion=:id AND estudiante_email=:e
+alt Ya evaluó esta sesión (UNIQUE uq_encuesta_sesion_estudiante)
+  SSVC -> DB : ROLLBACK
+  SSVC --> FE : 409 Conflict (DUPLICATE_SURVEY_SUBMISSION)
+end
+
+SSVC -> DB : INSERT INTO encuestas_calidad (id_sesion, estudiante_email,\ncalificacion_general, dominio_tema, claridad_explicacion,\npuntualidad, comentarios, created_at=now_utc)\n[Constraints CHECK 1..5 en BD]\nCOMMIT
+DB --> SSVC : EncuestaCalidad persistida (id_encuesta)
+SSVC --> EP : SurveyResponse { id_encuesta, promedio, created_at }
+EP --> FE : 201 Created (JSON)
+FE --> UI : Muestra confirmación y deshabilita reenvío duplicado
+@enduml

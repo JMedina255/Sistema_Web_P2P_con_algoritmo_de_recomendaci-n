@@ -1,0 +1,228 @@
+@startuml
+title Diagrama Entidad-Relación Lógico (Modelo de Dominio en Lenguaje Natural)\nSistema Web P2P de Mentorías Académicas — EPIS UPT (SRS)
+
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam nodesep 52
+skinparam ranksep 56
+
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #1C2A59
+  HeaderBackgroundColor #EBF3FB
+  FontColor #0F172A
+  ArrowColor #334155
+}
+
+' ====================================================================
+' DOMINIO 1: IDENTIDAD, PRIVACIDAD Y PERFIL ACADÉMICO
+' ====================================================================
+entity "Usuario" as Usuario {
+  * Correo institucional (Identificador)
+  --
+  Código de estudiante
+  Nombres
+  Apellidos
+  Estado activo
+}
+
+entity "Rol Institucional" as Rol {
+  * Código de rol (Identificador)
+  --
+  Nombre del rol
+  Descripción
+}
+
+entity "Asignación de Rol" as AsignacionRol {
+  * Código de asignación (Identificador)
+  --
+  Fecha de asignación
+  Asignado por
+  Estado vigente
+}
+
+entity "Consentimiento Legal" as Consentimiento {
+  * Código de consentimiento (Identificador)
+  --
+  Versión de términos
+  Consentimiento aceptado
+  Fecha de registro
+}
+
+entity "Perfil Académico" as Perfil {
+  * Código de perfil (Identificador)
+  --
+  Ciclo académico actual (I al X)
+  Rol de postulación
+  Materias de interés
+  Temas seleccionados
+  Modalidad preferida
+  Biografía académica
+}
+
+entity "Disponibilidad Horaria" as Disponibilidad {
+  * Código de bloque (Identificador)
+  --
+  Día de la semana (lunes a sábado)
+  Hora de inicio
+  Hora de fin
+}
+
+' ====================================================================
+' DOMINIO 2: CATÁLOGO CURRICULAR E INFRAESTRUCTURA HORARIA
+' ====================================================================
+entity "Asignatura" as Asignatura {
+  * Código interno (Identificador)
+  --
+  Código curricular (Único)
+  Nombre de la asignatura
+  Ciclo del plan de estudios
+  Créditos académicos
+  Es asignatura prioritaria
+  Factor de ponderación
+  Estado activo
+}
+
+entity "Tema Conceptual" as Tema {
+  * Código de tema (Identificador)
+  --
+  Nombre del tema
+  Unidad silábica
+  Descripción del sílabo
+  Estado activo
+}
+
+entity "Cronograma de Aulas" as Cronograma {
+  * Código de versión (Identificador)
+  --
+  Nombre del archivo oficial
+  Franjas horarias libres
+  Fecha de carga
+  Estado vigente
+}
+
+' ====================================================================
+' DOMINIO 3: OFERTA, DEMANDA Y RESERVAS
+' ====================================================================
+entity "Sesión de Mentoría" as Sesion {
+  * Código interno (Identificador)
+  --
+  Código de sesión (Único)
+  Fecha y hora de inicio
+  Duración (60 o 90 minutos)
+  Modalidad (presencial o virtual)
+  Aforo máximo (10 o 20 cupos)
+  Aula física o enlace virtual
+  Notas adicionales
+  Estado de la sesión
+  Fecha de evaluación de quórum
+}
+
+entity "Solicitud por Demanda" as Demanda {
+  * Código de solicitud (Identificador)
+  --
+  Observaciones del estudiante
+  Estado de atención
+  Fecha de solicitud
+}
+
+entity "Reserva de Cupo" as Reserva {
+  * Código interno (Identificador)
+  --
+  Código de reserva (Único)
+  Estado de la reserva
+  Fecha de inscripción
+  Fecha de ratificación
+  Motivo de cancelación
+}
+
+' ====================================================================
+' DOMINIO 4: EJECUCIÓN, EVALUACIÓN Y CERTIFICACIÓN
+' ====================================================================
+entity "Asistencia a Sesión" as Asistencia {
+  * Código de asistencia (Identificador)
+  --
+  Asistió a la sesión
+  Fecha y hora de registro
+}
+
+entity "Bitácora Pedagógica" as Bitacora {
+  * Código de bitácora (Identificador)
+  --
+  Temas cubiertos
+  Observaciones pedagógicas
+  Nivel de dificultad
+  Horas declaradas
+  Sello de integridad
+  Visado por administración
+  Fecha de registro
+}
+
+entity "Encuesta de Calidad" as Encuesta {
+  * Código de encuesta (Identificador)
+  --
+  Calificación general (1 a 5)
+  Dominio del tema (1 a 5)
+  Claridad de explicación (1 a 5)
+  Puntualidad (1 a 5)
+  Comentarios adicionales
+  Fecha de evaluación
+}
+
+entity "Certificado de Horas" as Certificado {
+  * Código de certificado (Identificador)
+  --
+  Folio institucional (Único)
+  Período académico
+  Horas acreditadas (mínimo 20)
+  Sello de verificación
+  Estado de emisión
+  Fecha de emisión
+}
+
+' ====================================================================
+' RELACIONES LÓGICAS Y CARDINALIDADES
+' ====================================================================
+Usuario ||--o{ AsignacionRol : "posee"
+Rol ||--o{ AsignacionRol : "clasifica"
+Usuario ||--o{ Consentimiento : "otorga o revoca"
+Usuario ||--|| Perfil : "define"
+Usuario ||--o{ Disponibilidad : "declara bloques"
+
+Asignatura ||--|{ Tema : "contiene unidades"
+Asignatura ||--o{ Sesion : "enmarca"
+Tema ||--o{ Sesion : "aborda"
+Cronograma |o--o{ Sesion : "valida aula libre"
+
+Usuario ||--o{ Sesion : "publica e imparte\n(como Mentor)"
+Usuario ||--o{ Demanda : "registra\n(como Mentoreado)"
+Asignatura ||--o{ Demanda : "solicita asignatura"
+Tema ||--o{ Demanda : "solicita tema"
+
+Sesion ||--o{ Reserva : "recibe cupos"
+Usuario ||--o{ Reserva : "inscribe y ratifica\n(como Mentoreado)"
+
+Sesion ||--o{ Asistencia : "registra asistencia"
+Usuario ||--o{ Asistencia : "marca presencia"
+
+Sesion ||--o| Bitacora : "documenta (cero o una)"
+Usuario ||--o{ Bitacora : "suscribe (como Mentor)"
+
+Sesion ||--o{ Encuesta : "es evaluada en"
+Usuario ||--o{ Encuesta : "califica (como asistente)"
+
+Usuario ||--o{ Certificado : "acredita horas\n(como Mentor)"
+
+note bottom of Sesion
+  Reglas lógicas de integridad del negocio:
+  • Solo existe una reserva activa por cada estudiante en una misma sesión.
+  • Solo existe un registro de asistencia por cada estudiante en una sesión.
+  • Cada sesión puede tener como máximo una bitácora pedagógica (plazo de 48 horas).
+  • Solo los asistentes pueden enviar una única encuesta dentro de las 24 horas posteriores.
+  • Se emite un único certificado por mentor y período al superar 20 horas visadas.
+end note
+@enduml

@@ -1,0 +1,72 @@
+@startuml
+title Secuencia a Nivel de Código 11: Asistencia en Vivo con QR/PIN TOTP (30 s) y Nómina\n(CUS-012 / RF17 / RN-12)
+
+autonumber
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam sequenceMessageAlign left
+
+actor "Estudiante Mentor" as M
+actor "Estudiante Mentoreado" as STU
+participant "SessionAttendanceView.tsx\n& StudentBookingsView.tsx" as UI
+participant "attendanceService.ts" as FE
+participant "endpoints/attendance.py\n(/api/v1/sessions)" as EP
+participant "AttendanceService\n(attendance_service.py)" as ASVC
+database "PostgreSQL 16\n(sesiones_mentoria,\ntokens_asistencia_activos,\nreservas_cupo,\nasistencias_sesion)" as DB
+
+== 1. Generación de Token QR y PIN TOTP Rotatorio (Cada 30 Segundos) ==
+M -> UI : Abre "Asistencia" en una sesión CONFIRMADA\n(SessionAttendanceView inicia intervalo cada 30 s)
+UI -> FE : attendanceService.getDynamicQrToken(sessionId)
+FE -> EP : GET /api/v1/sessions/{id_sesion}/attendance/token\nAuthorization: Bearer <JWT Mentor>
+EP -> ASVC : AttendanceService.generate_token(db, session_id,\ncaller_email, is_admin, now_utc)
+ASVC -> DB : SELECT * FROM sesiones_mentoria WHERE id_sesion = :id
+alt Sesión inexistente o llamante no es mentor titular ni admin
+  ASVC --> FE : 404 NOT_FOUND | 401 UNAUTHORIZED | 403 FORBIDDEN
+end
+ASVC -> ASVC : Genera token criptográfico (secrets.token_urlsafe)\ny totp_code numérico de 6 dígitos\nexpires_at = now_utc + timedelta(seconds=30)
+ASVC -> DB : SELECT * FROM tokens_asistencia_activos WHERE id_sesion = :id\nINSERT o UPDATE (token, totp_code, expires_at, created_at=now)\nCOMMIT
+DB --> ASVC : TokenAsistenciaActivo vigente
+ASVC --> EP : AttendanceTokenResponse { id_sesion, token, totp_code,\nexpires_at, expires_in: 30 }
+EP --> FE : 200 OK (JSON)
+FE --> UI : Renderiza código QR dinámico + PIN de 6 dígitos + cuenta regresiva 30 s
+
+== 2. Registro de Check-in del Estudiante (Escaneo QR o Ingreso Manual de PIN) ==
+STU -> UI : Escanea QR con cámara WebRTC (html5-qrcode)\no ingresa PIN de 6 dígitos en "Mis reservas" -> "Registrar Asistencia"
+UI -> FE : attendanceService.checkIn(sessionId, { token?, totp_code? })
+FE -> EP : POST /api/v1/sessions/{id_sesion}/attendance/check-in\nAuthorization: Bearer <JWT Mentoreado>\n{ token | totp_code }
+EP -> ASVC : AttendanceService.record_checkin(db, session_id, payload,\ncaller_email, client_ip=request.client.host, now_utc)
+
+ASVC -> DB : SELECT * FROM sesiones_mentoria WHERE id_sesion = :id
+ASVC -> ASVC : Valida ventana temporal estricta RN-12:\nwindow_start = fecha_inicio - 15 min\nwindow_end = fecha_inicio + duracion_minutos + 30 min
+alt now_utc fuera de [window_start, window_end]
+  ASVC --> FE : 400 Bad Request (CHECKIN_WINDOW_CLOSED)
+end
+
+ASVC -> DB : SELECT * FROM reservas_cupo\nWHERE id_sesion = :id AND estudiante_email = :email\nAND estado IN ('CONFIRMADA', 'ASISTIDA')
+alt Estudiante no cuenta con reserva confirmada
+  ASVC --> FE : 403 Forbidden (NO_CONFIRMED_BOOKING)
+end
+
+ASVC -> DB : SELECT * FROM tokens_asistencia_activos WHERE id_sesion = :id
+ASVC -> ASVC : Verifica coincidencia exacta (token o totp_code)\ny que now_utc <= expires_at (30 s)
+alt Token/PIN vacío, inválido o expirado
+  ASVC --> FE : 400 Bad Request (TOKEN_OR_CODE_REQUIRED / INVALID_OR_EXPIRED_TOKEN)
+end
+
+ASVC -> DB : BEGIN TRANSACTION\nINSERT/UPDATE asistencias_sesion (id_sesion, estudiante_email,\nasistio=TRUE, fecha_checkin=now_utc, ip_origen=client_ip)\n[Respeta UNIQUE(id_sesion, estudiante_email)]\nUPDATE reservas_cupo SET estado='ASISTIDA' WHERE id_reserva=:r\nCOMMIT
+DB --> ASVC : Asistencia registrada atómicamente
+ASVC --> EP : AttendanceCheckinResponse { asistio: true, fecha_checkin, mensaje }
+EP --> FE : 200 OK (JSON)
+FE --> UI : Muestra confirmación de asistencia y habilita futura encuesta (RN-13)
+
+== 3. Consulta de Nómina de Asistentes en Tiempo Real ==
+M -> UI : Visualiza tabla de nómina (polling / botón refrescar)
+UI -> FE : attendanceService.getAttendanceList(sessionId)
+FE -> EP : GET /api/v1/sessions/{id_sesion}/attendance\nAuthorization: Bearer <JWT>
+EP -> ASVC : AttendanceService.get_roster(db, session_id)
+ASVC -> DB : SELECT ReservaCupo LEFT JOIN AsistenciaSesion\nWHERE id_sesion = :id
+ASVC --> FE : 200 OK AttendanceRosterResponse { total_inscritos, total_asistentes, items[] }
+FE --> UI : Actualiza contador y badges de Presente / Pendiente
+@enduml

@@ -1,0 +1,86 @@
+@startuml
+title Secuencia a Nivel de Código 09: Reserva Transaccional ACID (FOR UPDATE) y Banco de Demanda\n(CUS-004 / CUS-003 / RF12 / RF07 / RN-02 / RN-05 / RN-08 / RNF07)
+
+autonumber
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam sequenceMessageAlign left
+
+actor "Estudiante Mentoreado" as STU
+participant "BookingModalView.tsx /\nMentoringDemandModalView.tsx" as UI
+participant "App.tsx &\nbookingService.ts" as FE
+participant "endpoints/bookings.py\n(/api/v1/bookings)" as EP
+participant "BookingService\n(booking_service.py)" as BSVC
+participant "ConsentService\n(consent_service.py)" as CSVC
+database "PostgreSQL 16\n(sesiones_mentoria,\nreservas_cupo,\nsolicitudes_demanda)" as DB
+
+== 1. Reserva de Cupo con Control de Concurrencia ACID (0% Sobrecupo) ==
+STU -> UI : Pulsa "Reservar Cupo" en oferta y confirma en BookingModalView
+UI -> FE : handleConfirmReservation(offer)\nbookingService.reserveSeat({ id_sesion, estudiante_email })
+FE -> EP : POST /api/v1/bookings/reserve\nAuthorization: Bearer <JWT>\n{ id_sesion, estudiante_email }
+EP -> EP : _extract_caller_and_admin_status(authorization)\nValida identidad del solicitante
+EP -> BSVC : BookingService.reserve_seat(db, payload, caller_email, is_admin)
+
+BSVC -> CSVC : Verifica consentimiento Ley 29733 vigente (RN-02)
+alt Sin consentimiento vigente
+  BSVC --> FE : 403 Forbidden (CONSENT_REQUIRED)
+end
+
+BSVC -> DB : BEGIN TRANSACTION (SET LOCAL lock_timeout = BOOKING_TIMEOUT_SECONDS)\nSELECT * FROM sesiones_mentoria\nWHERE id_sesion = :id FOR UPDATE
+alt Sesión no existe
+  BSVC --> FE : 404 Not Found
+else Bloqueo concurrente agotó timeout
+  DB --> BSVC : OperationalError (lock timeout)
+  BSVC --> FE : 503 Service Unavailable (DATABASE_BUSY)
+end
+
+BSVC -> BSVC : Valida estado == 'PUBLICADA'\nValida mentor_email != estudiante_email (no auto-reserva)\nValida fecha_inicio > now_utc + 24h (corte T-24h RN-08)
+alt Fuera de ventana T-24h o auto-reserva o estado inválido
+  BSVC -> DB : ROLLBACK
+  BSVC --> FE : 400 Bad Request (WINDOW_CLOSED_T24H / MENTOR_CANNOT_BOOK)
+end
+
+BSVC -> DB : SELECT * FROM reservas_cupo\nWHERE id_sesion = :id AND estudiante_email = :email
+alt Ya posee reserva activa (PENDIENTE_CONFIRMACION / CONFIRMADA)
+  BSVC -> DB : ROLLBACK
+  BSVC --> FE : 400 Bad Request (DUPLICATE_BOOKING)
+end
+
+BSVC -> DB : SELECT COUNT(*) FROM reservas_cupo\nWHERE id_sesion = :id\nAND estado IN ('PENDIENTE_CONFIRMACION', 'CONFIRMADA')
+alt ocupados >= sesion.aforo_maximo (10 presencial / 20 virtual — RN-05)
+  BSVC -> DB : ROLLBACK
+  BSVC --> FE : 409 Conflict (CAPACITY_EXCEEDED)
+  FE --> UI : Muestra error y ofrece botón "Solicitar por Demanda (RF07)"
+end
+
+BSVC -> BSVC : codigo_reserva = generate_booking_code(db) [RES-YYYY-XXXX]\nticket_hash = SHA256(codigo:id_sesion:email:fecha:SECRET)
+BSVC -> DB : INSERT INTO reservas_cupo (codigo_reserva, id_sesion, estudiante_email,\nestado='PENDIENTE_CONFIRMACION', fecha_reserva=UTC_NOW, ticket_hash)\n(o reactiva fila cancelada previa respetando UNIQUE(id_sesion, email))\nCOMMIT
+DB --> BSVC : ReservaCupo confirmada sin sobrecupo
+BSVC --> EP : BookingResponse { id_reserva, codigo_reserva, estado: "PENDIENTE_CONFIRMACION",\nticket_hash, fecha_limite_ratificacion (T-24h) }
+EP --> FE : 201 Created (JSON)
+FE --> UI : Muestra comprobante con ticket_hash y aviso de ratificación T-24h
+
+== 2. Registro y Consulta del Banco de Solicitudes por Demanda (RF07 / CUS-003) ==
+STU -> UI : Abre MentoringDemandModalView, elige curso, tema y observaciones
+UI -> FE : bookingService.createDemandRequest({ id_asignatura, id_tema, observaciones })
+FE -> EP : POST /api/v1/bookings/requests\nAuthorization: Bearer <JWT>
+EP -> BSVC : BookingService.create_demand_request(db, payload, student_email)
+BSVC -> DB : Valida existencia en asignaturas y temas_conceptuales\nINSERT INTO solicitudes_demanda (estudiante_email, id_asignatura,\nid_tema, observaciones, estado='PENDIENTE', created_at=UTC_NOW)\nCOMMIT
+BSVC --> FE : 201 Created DemandRequestResponse
+
+opt Consulta del Banco de Demandas (Mentor en "Mis sesiones")
+  FE -> EP : GET /api/v1/bookings/requests?id_asignatura=...&ciclo=...
+  EP -> BSVC : BookingService.get_demand_requests(db, id_asignatura, ciclo)
+  BSVC -> DB : SELECT * FROM solicitudes_demanda WHERE estado='PENDIENTE' ...
+  BSVC --> FE : 200 OK list[DemandRequestResponse]
+end
+
+opt Consulta de Bandeja de Reservas del Estudiante / Nómina de Sesión
+  FE -> EP : GET /api/v1/bookings/my-reservations?estado=...
+  EP -> BSVC : BookingService.get_student_reservations(db, student_email, estado)
+  BSVC -> DB : JOIN reservas_cupo + sesiones_mentoria + LEFT JOIN asistencias_sesion + LEFT JOIN encuestas_calidad
+  BSVC --> FE : 200 OK list[BookingDetailResponse]
+end
+@enduml

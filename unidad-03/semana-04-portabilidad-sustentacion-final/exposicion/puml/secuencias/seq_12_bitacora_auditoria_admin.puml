@@ -1,0 +1,72 @@
+@startuml
+title Secuencia a Nivel de Código 12: Bitácora Pedagógica SHA-256 y Auditoría Administrativa\n(CUS-013 / CUS-016 / RF18 / RF26 / RN-12 / RN-14)
+
+autonumber
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam sequenceMessageAlign left
+
+actor "Estudiante Mentor" as M
+actor "Administrador EPIS" as ADM
+participant "BitacoraFormView.tsx &\nAdminDashboardView.tsx" as UI
+participant "bitacoraService.ts" as FE
+participant "endpoints/bitacora.py\n(/sessions & /bitacoras)" as EP
+participant "BitacoraService\n(bitacora_service.py)" as BSVC
+database "PostgreSQL 16\n(sesiones_mentoria,\nbitacoras_pedagogicas,\nusuario_roles)" as DB
+
+== 1. Registro y Sellado Criptográfico SHA-256 de Bitácora (Mentor) ==
+M -> UI : En "Mis sesiones" abre "Bitácora" de una sesión CONCLUIDA/OBSERVADA\nSelecciona temas cubiertos, nivel de dificultad y observaciones
+UI -> UI : handleSubmit()
+UI -> FE : bitacoraService.submitBitacora(sessionId, payload)
+FE -> EP : POST /api/v1/sessions/{id_sesion}/bitacora\nAuthorization: Bearer <JWT Mentor>\n{ temas_cubiertos, observaciones, nivel_dificultad }
+EP -> EP : get_current_user(authorization) -> caller_email, is_admin
+EP -> BSVC : BitacoraService.create_bitacora(db, session_id, payload,\ncaller_email, is_admin, now_utc)
+
+BSVC -> DB : SELECT * FROM sesiones_mentoria WHERE id_sesion = :id
+alt Sesión no existe / llamante no es mentor titular / estado no permitido
+  BSVC --> FE : 404 NOT_FOUND | 403 FORBIDDEN | 400 INVALID_SESSION_STATE
+end
+
+BSVC -> BSVC : Valida plazo reglamentario 48h (RN-12):\ns_end = fecha_inicio + duracion_minutos\ndeadline = s_end + 48 horas
+alt now_utc > deadline
+  BSVC --> FE : 400 Bad Request (DEADLINE_EXCEEDED)
+end
+
+BSVC -> BSVC : horas = round(sesion.duracion_minutos / 60.0, 2)\nhash_firma = hashlib.sha256(f"{id_sesion}:{mentor}:{temas}:{obs}:{ts}").hexdigest()
+BSVC -> DB : BEGIN TRANSACTION\nINSERT o UPDATE bitacoras_pedagogicas (id_sesion [UQ], id_mentor,\ntemas_cubiertos [JSON], observaciones, nivel_dificultad,\nhash_firma, horas_declaradas, visado_administrador=FALSE)\nUPDATE sesiones_mentoria SET estado = 'BITACORA_REGISTRADA'\nCOMMIT
+DB --> BSVC : Bitácora sellada con SHA-256
+BSVC --> EP : BitacoraResponse { id_bitacora, hash_firma, horas_declaradas,\nestado_sesion: "BITACORA_REGISTRADA" }
+EP --> FE : 201 Created (JSON)
+FE --> UI : Muestra comprobante con huella criptográfica SHA-256
+
+== 2. Consulta de Bitácoras en Panel de Administración (RF26) ==
+ADM -> UI : Abre pestaña "Auditoría de Bitácoras" y aplica filtro\n(TODAS | PENDIENTES | VISADAS | OBSERVADA)
+UI -> FE : bitacoraService.getBitacoras(filtro)
+FE -> EP : GET /api/v1/bitacoras?estado={filtro}\nAuthorization: Bearer <JWT Admin>
+EP -> BSVC : BitacoraService.list_bitacoras(db, estado_filtro, caller_email, is_admin)
+BSVC -> DB : Verifica rol 'administrador' (403 ADMIN_ROLE_REQUIRED si no)\nJOIN bitacoras_pedagogicas + sesiones_mentoria + temas_conceptuales
+BSVC --> FE : 200 OK list[BitacoraItem]
+
+== 3. Visado Administrativo (Acredita Horas para Certificado — RN-14) ==
+ADM -> UI : Pulsa "✅ Visar y Acreditar Horas" (handleVisarBitacora)
+UI -> FE : bitacoraService.visarBitacora(id_bitacora)
+FE -> EP : POST /api/v1/bitacoras/{id}/visar\nAuthorization: Bearer <JWT Admin>
+EP -> BSVC : BitacoraService.visar_bitacora(db, bitacora_id, caller_email, is_admin)
+BSVC -> DB : Valida rol admin + existencia de bitácora y sesión en BITACORA_REGISTRADA\nUPDATE bitacoras_pedagogicas SET visado_administrador = TRUE\nUPDATE sesiones_mentoria SET estado = 'HORAS_VISADAS'\nCOMMIT
+BSVC --> FE : 200 OK { estado_sesion: "HORAS_VISADAS", mensaje }
+FE --> UI : Actualiza fila a estado VISADA (suma horas acreditadas al mentor)
+
+== 4. Observación Administrativa con Justificación Técnica (>= 15 chars) ==
+ADM -> UI : Pulsa "⚠️ Observar", ingresa motivo >= 15 caracteres y envía
+UI -> FE : bitacoraService.observarBitacora(id_bitacora, motivo)
+FE -> EP : POST /api/v1/bitacoras/{id}/observar { motivo }
+EP -> BSVC : BitacoraService.observar_bitacora(db, bitacora_id, motivo, ...)
+alt len(motivo.strip()) < 15
+  BSVC --> FE : 422 Unprocessable Entity
+end
+BSVC -> DB : UPDATE bitacoras_pedagogicas SET visado_administrador = FALSE\nUPDATE sesiones_mentoria SET estado = 'OBSERVADA'\nCOMMIT
+BSVC --> FE : 200 OK { estado_sesion: "OBSERVADA", mensaje }
+FE --> UI : Marca bitácora como OBSERVADA para corrección del mentor
+@enduml

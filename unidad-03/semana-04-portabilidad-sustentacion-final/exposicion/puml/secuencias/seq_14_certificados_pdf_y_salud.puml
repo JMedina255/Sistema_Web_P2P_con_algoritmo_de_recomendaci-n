@@ -1,0 +1,81 @@
+@startuml
+title Secuencia a Nivel de Código 14: Certificados PDF ReportLab con QR y Salud del Sistema\n(CUS-018 / RF22 / RF23 / RN-14 / RNF06 / RNF09)
+
+autonumber
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam sequenceMessageAlign left
+
+actor "Mentor / Público /\nAdministrador" as U
+participant "CertificateDownloadView.tsx\n& HealthStatus.tsx" as UI
+participant "certificateService.ts\n& apiClient.ts" as FE
+participant "endpoints/certificates.py\n& endpoints/health.py" as EP
+participant "CertificateService\n(certificate_service.py)" as CSVC
+participant "ReportLab +\nStorageService" as PDF
+database "PostgreSQL 16\n(bitacoras_pedagogicas,\ncertificados_horas,\nperfiles_academicos)" as DB
+
+== 1. Resumen de Horas Visadas y Elegibilidad (>= 20.0 h — RN-14) ==
+U -> UI : Mentor abre pestaña "Mis constancias"
+UI -> FE : certificateService.getHoursSummary(mentorEmail, periodo)
+FE -> EP : GET /api/v1/certificates/summary?mentor_email={e}&periodo_academico=2026-II\nAuthorization: Bearer <JWT>
+EP -> EP : get_current_user() -> valida propiedad o rol admin
+EP -> CSVC : CertificateService.get_hours_summary(db, mentor_email, periodo)
+CSVC -> DB : SELECT SUM(horas_declaradas) FROM bitacoras_pedagogicas\nWHERE id_mentor=:e AND visado_administrador=TRUE\n(y pendientes con visado_administrador=FALSE)\nSELECT * FROM certificados_horas WHERE id_mentor=:e AND periodo_academico=:p
+CSVC --> FE : 200 OK { horas_acreditadas, horas_pendientes, umbral_requerido: 20.0,\nes_elegible: horas >= 20.0, certificado_emitido? }
+FE --> UI : Renderiza barra de progreso (ej. 22.0 / 20.0 h) y botón Emitir/Descargar
+
+== 2. Emisión Oficial de Certificado y Compilación PDF Vectorial ==
+U -> UI : Pulsa "Emitir Constancia Oficial" (handleGenerateCertificate)
+UI -> FE : certificateService.generateCertificate(mentorEmail, periodo)
+FE -> EP : POST /api/v1/certificates/generate { mentor_email, periodo_academico }\nAuthorization: Bearer <JWT>
+EP -> CSVC : CertificateService.generate_certificate(db, mentor_email, periodo, caller, is_admin)
+CSVC -> DB : Verifica horas visadas >= 20.0 (RN-14)\nVerifica ausencia de folio previo en certificados_horas (UNIQUE mentor+periodo)
+alt horas_acreditadas < 20.0
+  CSVC --> FE : 400 Bad Request (INSUFFICIENT_ACCREDITED_HOURS)
+else Ya emitido para este período
+  CSVC --> FE : 409 Conflict (DUPLICATE_CERTIFICATE_ISSUANCE)
+end
+CSVC -> CSVC : Genera codigo_folio = "UPT-EPIS-2026-II-XXXX"\nhash_firma = SHA256(folio:mentor:horas:periodo)
+CSVC -> DB : INSERT INTO certificados_horas (id_mentor, codigo_folio,\nperiodo_academico, horas_acreditadas [CHECK >= 20.0],\nhash_firma, estado='EMITIDO', created_at=UTC_NOW)\nCOMMIT
+CSVC --> FE : 201 Created CertificateMetaResponse
+
+== 3. Descarga PDF por Streaming Binario y Verificación Pública QR ==
+U -> UI : Pulsa "Descargar PDF Oficial" (handleDownloadExistingPdf)
+UI -> FE : certificateService.downloadPdf(id_certificado)
+FE -> EP : GET /api/v1/certificates/{id_certificado}/download
+EP -> CSVC : CertificateService.get_certificate_pdf(db, id_certificado)
+CSVC -> DB : SELECT * FROM certificados_horas WHERE id_certificado=:id\nSELECT * FROM perfiles_academicos WHERE email=cert.id_mentor
+CSVC -> PDF : compile_pdf(mentor_name, email, folio, periodo, horas, hash_firma)\nReportLab genera PDF en memoria con sello institucional, hash y QR\n(y opcionalmente persiste en StorageService)
+PDF --> CSVC : bytes PDF (application/pdf)
+CSVC --> EP : StreamingResponse / Response (Content-Disposition: attachment)
+EP --> FE : 200 OK (Blob binario PDF)
+FE --> UI : Dispara descarga del archivo UPT-EPIS-2026-II-XXXX.pdf
+
+opt Verificación pública de autenticidad por Folio QR (CUS-018)
+  U -> UI : Pulsa "Verificar Folio QR" (handleOpenVerifyModal)
+  UI -> FE : certificateService.verifyCertificate(folio)
+  FE -> EP : GET /api/v1/certificates/verificar?folio={codigo_folio}
+  EP -> CSVC : CertificateService.verify_certificate_by_folio(db, folio)
+  CSVC -> DB : SELECT * FROM certificados_horas WHERE codigo_folio = :folio
+  alt Folio inexistente
+    CSVC --> FE : 404 Not Found (CERTIFICATE_NOT_FOUND)
+  end
+  CSVC --> FE : 200 OK { valido: true, codigo_folio, id_mentor, horas_acreditadas, hash_firma }
+end
+
+== 4. Monitoreo de Salud del Sistema y Conectividad BD (RNF06 / RNF09) ==
+U -> UI : Admin abre "Estado del sistema" (HealthStatus.tsx)
+par Verificación API + PostgreSQL
+  UI -> FE : fetchHealth() -> GET /api/v1/health
+  FE -> EP : health.check_health() -> { status: "ok", environment, version }
+else
+  UI -> FE : fetchDbHealth() -> GET /api/v1/health/db
+  FE -> EP : health.check_db_health() -> db.execute(text("SELECT 1"))
+  EP -> DB : SELECT 1
+  DB --> EP : 1 (latencia ms)
+  EP --> FE : 200 OK { database: "connected", latency_ms }
+end
+FE --> UI : Muestra semáforo verde de servicios y latencia en ms
+@enduml

@@ -1,0 +1,67 @@
+@startuml
+title Secuencia a Nivel de Código 05: Catálogo Curricular Público y CRUD Administrativo\n(CUS-021 / RF05 / RN-11)
+
+autonumber
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam sequenceMessageAlign left
+
+actor "Visitante / Estudiante /\nAdministrador EPIS" as U
+participant "CurriculumCatalogView.tsx" as UI
+participant "apiClient.ts" as FE
+participant "endpoints/curriculum.py\n(/api/v1/curriculum)" as EP
+participant "core/dependencies.py &\nschemas/curriculum.py" as DEP
+participant "CurriculumService\n(curriculum_service.py)" as SVC
+database "PostgreSQL 16\n(asignaturas,\ntemas_conceptuales)" as DB
+
+== 1. Exploración Pública de Asignaturas y Temas Silábicos ==
+U -> UI : Abre pestaña "Cursos" (acceso público sin JWT obligatorio)
+UI -> FE : fetchCourses({ only_priority, ciclo })
+FE -> EP : GET /api/v1/curriculum/courses?only_priority=...&ciclo=...
+EP -> SVC : CurriculumService.get_courses(db, only_priority, ciclo)
+SVC -> DB : SELECT * FROM asignaturas\nWHERE estado_activo = TRUE [AND filtros]\nORDER BY ciclo_plan, codigo_curso
+DB --> SVC : list[Asignatura]
+SVC --> FE : 200 OK list[CourseSchema]
+FE --> UI : Renderiza tarjetas de cursos filtro con factor de ponderación
+
+U -> UI : Selecciona una asignatura (handleSelectCourse(courseId))
+UI -> FE : fetchCourseDetail(courseId)
+FE -> EP : GET /api/v1/curriculum/courses/{id_asignatura}
+EP -> SVC : CurriculumService.get_course_by_id(db, id_asignatura)\n+ get_course_topics(db, id_asignatura)
+SVC -> DB : SELECT * FROM asignaturas WHERE id_asignatura = :id\nSELECT * FROM temas_conceptuales\nWHERE id_asignatura = :id AND estado_activo = TRUE\nORDER BY unidad_silabica, id_tema
+alt Asignatura no existe
+  EP --> FE : 404 Not Found
+end
+SVC --> FE : 200 OK CourseDetailSchema { asignatura, topics[] }
+FE --> UI : Despliega detalle silábico por unidades lectivas
+
+== 2. Mantenimiento Administrativo CRUD (Solo Rol Administrador) ==
+opt Administrador gestiona Asignaturas (Crear / Editar / Desactivar)
+  U -> UI : Abre modal curso y envía formulario (handleSaveCourse)
+  UI -> FE : createCourse(payload) | updateCourse(id, payload) | deleteCourse(id)
+  FE -> EP : POST /api/v1/curriculum/courses\nPUT|DELETE /api/v1/curriculum/courses/{id_asignatura}\nAuthorization: Bearer <JWT Admin>
+  EP -> DEP : Depends(require_role("administrador"))
+  alt Rol != administrador
+    DEP --> FE : 403 Forbidden
+  end
+  EP -> SVC : create_course / update_course / delete_course(db, ...)
+  SVC -> DB : Verifica unicidad de codigo_curso\nINSERT / UPDATE / soft-DELETE (estado_activo=FALSE) en asignaturas\nCOMMIT
+  alt codigo_curso duplicado
+    SVC --> FE : 409 Conflict (DUPLICATE_COURSE_CODE)
+  end
+  SVC --> FE : 201 Created / 200 OK
+end
+
+opt Administrador gestiona Temas Silábicos (Crear / Editar / Desactivar)
+  U -> UI : Abre modal tema y guarda cambios
+  UI -> FE : createTopic(id_asignatura, payload) |\nupdateTopic(id_tema, payload) | deleteTopic(id_tema)
+  FE -> EP : POST /api/v1/curriculum/courses/{id}/topics\nPUT|DELETE /api/v1/curriculum/topics/{id_tema}\nAuthorization: Bearer <JWT Admin>
+  EP -> DEP : Depends(require_role("administrador"))
+  EP -> SVC : create_topic / update_topic / delete_topic(db, ...)
+  SVC -> DB : Valida existencia de asignatura / tema\nINSERT / UPDATE / soft-DELETE en temas_conceptuales\nCOMMIT
+  SVC --> FE : 201 Created / 200 OK
+  FE --> UI : Refresca árbol curricular en pantalla
+end
+@enduml

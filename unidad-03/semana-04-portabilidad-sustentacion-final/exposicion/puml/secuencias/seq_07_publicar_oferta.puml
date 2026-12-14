@@ -1,0 +1,68 @@
+@startuml
+title Secuencia a Nivel de Código 07: Publicación de Ofertas y Salas Google Meet 3-4-3\n(CUS-006 / RF08 / RF09 / RN-04 / RN-05 / RN-06)
+
+autonumber
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam sequenceMessageAlign left
+
+actor "Estudiante Mentor" as M
+participant "OfferPublishView.tsx" as UI
+participant "offerService.ts &\nmentoringTime.ts" as FE
+participant "endpoints/offers.py\n(/api/v1/offers)" as EP
+participant "schemas/offer.py &\ncore/dependencies.py" as SCH
+participant "OfferService\n(offer_service.py)" as OSVC
+participant "VirtualRoomService &\nScheduleParserService" as VSVC
+database "PostgreSQL 16\n(perfiles_academicos,\nusuario_roles,\ncronograma_activo,\nsesiones_mentoria)" as DB
+
+== 1. Publicación de Nueva Oferta de Mentoría ==
+M -> UI : Selecciona curso, tema, fecha/hora, duración (60/90),\nmodalidad (presencial/virtual) y espacio/enlace
+UI -> UI : handleSubmit()\nAforo fijo por RN-05: presencial=10, virtual=20
+UI -> FE : offerService.publishOffer(offerPayload)
+FE -> EP : POST /api/v1/offers\nAuthorization: Bearer <JWT Mentor>\n{ id_asignatura, id_tema, fecha_inicio, duracion_minutos,\n  modalidad, aforo_maximo, espacio_asignado, notas_adicionales }
+EP -> SCH : get_current_user() -> caller_email, is_admin\nOfferCreateSchema (Pydantic v2:\nLiteral[60,90], Literal['presencial','virtual'], aforo 10/20)
+EP -> OSVC : OfferService.publish_offer(db, payload, caller_email, is_admin)
+
+OSVC -> OSVC : validate_mentor_eligibility(db, mentor_email)
+OSVC -> DB : SELECT * FROM usuario_roles WHERE email=:e AND activo=TRUE\nSELECT * FROM perfiles_academicos WHERE email=:e
+alt Sin rol 'mentor' o ciclo_actual < 7 (RN-03)
+  OSVC --> FE : 403 Forbidden (MENTOR_NOT_ELIGIBLE)
+end
+
+OSVC -> OSVC : calculate_advance_hours(payload.fecha_inicio, now_utc)
+alt Antelación < 24.0 horas (RN-04)
+  OSVC --> FE : 400 Bad Request (INSUFFICIENT_ADVANCE_TIME)
+end
+
+OSVC -> OSVC : Valida aforo vs modalidad (RN-05:\npresencial -> 10, virtual -> 20)
+
+alt modalidad == "presencial" (RN-06)
+  OSVC -> VSVC : require_available_room(db, room, start_dt, duration)
+  VSVC -> DB : SELECT * FROM cronograma_activo WHERE id=1 FOR UPDATE\nVerifica franja libre + cero solapamiento en sesiones_mentoria
+  alt Aula no habilitada en cronograma o ya reservada en esa franja
+    OSVC --> FE : 400 Bad Request (ROOM_UNAVAILABLE / ROOM_CONFLICT)
+  end
+else modalidad == "virtual" (RF09)
+  OSVC -> VSVC : VirtualRoomService.resolve_virtual_room(provided_link, session_code)
+  VSVC -> VSVC : Si enlace es "auto" o vacío -> generate_google_meet_url(code)\nRegex estricto ^https://meet\\.google\\.com/[a-z]{3}-[a-z]{4}-[a-z]{3}$
+  alt Enlace Meet malformado o dominio no permitido
+    VSVC --> FE : 400 Bad Request (INVALID_MEETING_URL)
+  end
+end
+
+OSVC -> DB : Genera codigo_sesion correlativo (ej. SES-2026-XXXX)\nINSERT INTO sesiones_mentoria (codigo_sesion, mentor_email,\nid_asignatura, id_tema, fecha_inicio, duracion_minutos,\nmodalidad, aforo_maximo, espacio_asignado, estado='PUBLICADA')\nCOMMIT
+DB --> OSVC : SesionMentoria creada (id_sesion)
+OSVC --> EP : PublishOfferResponse { id_oferta, codigo_sesion, estado: "PUBLICADA",\nespacio_asignado, aforo, offer }
+EP --> FE : 201 Created (JSON)
+FE --> UI : Muestra confirmación con aula o enlace Google Meet 3-4-3\ny redirige a "Mis sesiones"
+
+== 2. Listado de Ofertas Publicadas ==
+M -> UI : Abre "Mis sesiones"
+UI -> FE : offerService.getOffers({ mentor_email })
+FE -> EP : GET /api/v1/offers?mentor_email={email}&id_asignatura=...&estado=...
+EP -> OSVC : OfferService.get_offers(db, mentor_email, id_asignatura, modalidad, estado)
+OSVC -> DB : SELECT * FROM sesiones_mentoria WHERE filtros...\nORDER BY fecha_inicio DESC
+OSVC --> FE : 200 OK list[PublishOfferResponse]
+@enduml

@@ -1,0 +1,283 @@
+@startuml
+title Diagrama Entidad-Relación Físico (19 Tablas Reales — PostgreSQL 16 / Supabase)\nSistema Web P2P de Mentorías Académicas — EPIS UPT (SAD · Alembic head 20261123_008)
+
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName Arial
+skinparam defaultFontSize 9
+skinparam nodesep 38
+skinparam ranksep 44
+
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #1C2A59
+  HeaderBackgroundColor #EBF3FB
+  FontColor #0F172A
+  ArrowColor #334155
+}
+
+' ====================================================================
+' ZONA 1: SEGURIDAD, AUTENTICACIÓN, CONSENTIMIENTO Y RBAC (5 TABLAS)
+' ====================================================================
+entity "auth_challenges" as auth_challenges {
+  *id_challenge : VARCHAR(64) <<PK>>
+  --
+  *email : VARCHAR(255) <<IDX>>
+  *code_hash : VARCHAR(255)
+  *code_salt : VARCHAR(64)
+  *created_at : TIMESTAMPTZ
+  *expires_at : TIMESTAMPTZ
+  *resend_available_at : TIMESTAMPTZ
+  *consumed : BOOLEAN
+  *attempts : INTEGER
+}
+
+entity "auth_rate_limits" as auth_rate_limits {
+  *key : VARCHAR(128) <<PK>>
+  --
+  *count : INTEGER
+  *window_expires_at : TIMESTAMPTZ
+  *updated_at : TIMESTAMPTZ
+}
+
+entity "consentimientos_legales" as consentimientos_legales {
+  *id_consentimiento : INTEGER <<PK>>
+  --
+  *email : VARCHAR(255) <<IDX>>
+  *terms_version : VARCHAR(50)
+  *accepted : BOOLEAN
+  *consented_at : TIMESTAMPTZ
+  ip_address : VARCHAR(45)
+  user_agent : TEXT
+}
+
+entity "roles" as roles {
+  *id_rol : INTEGER <<PK>>
+  --
+  *nombre_rol : VARCHAR(50) <<UQ, IDX>>
+  descripcion : TEXT
+}
+
+entity "usuario_roles" as usuario_roles {
+  *id_usuario_rol : INTEGER <<PK>>
+  --
+  *email : VARCHAR(255) <<IDX, UQ(email,id_rol)>>
+  *id_rol : INTEGER <<FK, UQ(email,id_rol)>>
+  *fecha_asignacion : TIMESTAMPTZ
+  asignado_por : VARCHAR(255)
+  *activo : BOOLEAN
+}
+
+' ====================================================================
+' ZONA 2: PERFILES, CURRÍCULO E INFRAESTRUCTURA HORARIA (6 TABLAS)
+' ====================================================================
+entity "perfiles_academicos" as perfiles_academicos {
+  *id_perfil : INTEGER <<PK>>
+  --
+  *email : VARCHAR(255) <<UQ, IDX>>
+  codigo_estudiante : VARCHAR(20)
+  nombres : VARCHAR(100)
+  apellidos : VARCHAR(100)
+  *ciclo_actual : INTEGER
+  *rol_postulacion : VARCHAR(20)
+  *materias_interes : JSON
+  *temas_seleccionados : JSON
+  biografia : TEXT
+  *modalidad_preferida : VARCHAR(20)
+  *updated_at : TIMESTAMPTZ
+}
+
+entity "disponibilidades_horarias" as disponibilidades_horarias {
+  *id_disponibilidad : INTEGER <<PK>>
+  --
+  *email : VARCHAR(255) <<IDX>>
+  *dia_semana : INTEGER
+  *hora_inicio : VARCHAR(10)
+  *hora_fin : VARCHAR(10)
+  *created_at : TIMESTAMPTZ
+}
+
+entity "asignaturas" as asignaturas {
+  *id_asignatura : INTEGER <<PK>>
+  --
+  *codigo_curso : VARCHAR(20) <<UQ, IDX>>
+  *nombre_curso : VARCHAR(150)
+  *ciclo_plan : INTEGER
+  *creditos : INTEGER
+  *es_prioritaria : BOOLEAN
+  *factor_ponderacion : FLOAT
+  *estado_activo : BOOLEAN
+  *created_at : TIMESTAMPTZ
+}
+
+entity "temas_conceptuales" as temas_conceptuales {
+  *id_tema : INTEGER <<PK>>
+  --
+  *id_asignatura : INTEGER <<FK, IDX>>
+  *nombre_tema : VARCHAR(150)
+  descripcion_silabo : TEXT
+  *unidad_silabica : INTEGER
+  *estado_activo : BOOLEAN
+  *created_at : TIMESTAMPTZ
+}
+
+entity "versiones_cronograma" as versiones_cronograma {
+  *id : INTEGER <<PK>>
+  --
+  *archivo : VARCHAR(255)
+  *franjas : JSON
+  *creado : TIMESTAMPTZ
+}
+
+entity "cronograma_activo" as cronograma_activo {
+  *id : INTEGER <<PK, CHECK id=1>>
+  --
+  id_version : INTEGER <<FK>>
+}
+
+' ====================================================================
+' ZONA 3: SESIONES, DEMANDA, RESERVAS Y ASISTENCIA TOTP (5 TABLAS)
+' ====================================================================
+entity "sesiones_mentoria" as sesiones_mentoria {
+  *id_sesion : INTEGER <<PK>>
+  --
+  *codigo_sesion : VARCHAR(20) <<UQ, IDX>>
+  *mentor_email : VARCHAR(255) <<IDX>>
+  *id_asignatura : INTEGER <<FK, IDX>>
+  *id_tema : INTEGER <<FK, IDX>>
+  *fecha_inicio : TIMESTAMPTZ <<IDX>>
+  *duracion_minutos : INTEGER
+  *modalidad : VARCHAR(20)
+  *aforo_maximo : INTEGER
+  *espacio_asignado : VARCHAR(255)
+  notas_adicionales : TEXT
+  *estado : VARCHAR(30)
+  quorumevaluated_at : TIMESTAMPTZ
+  *created_at : TIMESTAMPTZ
+}
+
+entity "solicitudes_demanda" as solicitudes_demanda {
+  *id_demanda : INTEGER <<PK>>
+  --
+  *estudiante_email : VARCHAR(255) <<IDX>>
+  *id_asignatura : INTEGER <<FK, IDX>>
+  *id_tema : INTEGER <<FK, IDX>>
+  observaciones : TEXT
+  *estado : VARCHAR(20)
+  *created_at : TIMESTAMPTZ
+}
+
+entity "reservas_cupo" as reservas_cupo {
+  *id_reserva : INTEGER <<PK>>
+  --
+  *codigo_reserva : VARCHAR(20) <<UQ, IDX>>
+  *id_sesion : INTEGER <<FK, IDX, UQ(ses,est)>>
+  *estudiante_email : VARCHAR(255) <<IDX, UQ(ses,est)>>
+  *estado : VARCHAR(30) <<IDX>>
+  *fecha_reserva : TIMESTAMPTZ
+  fecha_ratificacion : TIMESTAMPTZ
+  motivo_cancelacion : TEXT
+  ticket_hash : VARCHAR(64)
+  *created_at : TIMESTAMPTZ
+  *updated_at : TIMESTAMPTZ
+}
+
+entity "asistencias_sesion" as asistencias_sesion {
+  *id_asistencia : INTEGER <<PK>>
+  --
+  *id_sesion : INTEGER <<FK, IDX, UQ(ses,est)>>
+  *estudiante_email : VARCHAR(255) <<IDX, UQ(ses,est)>>
+  *asistio : BOOLEAN
+  fecha_checkin : TIMESTAMPTZ
+  ip_origen : VARCHAR(45)
+  *created_at : TIMESTAMPTZ
+}
+
+entity "tokens_asistencia_activos" as tokens_asistencia_activos {
+  *id_token : INTEGER <<PK>>
+  --
+  *id_sesion : INTEGER <<FK, UQ, IDX>>
+  *token : VARCHAR(64)
+  *totp_code : VARCHAR(6)
+  *expires_at : TIMESTAMPTZ <<IDX>>
+  *created_at : TIMESTAMPTZ
+}
+
+' ====================================================================
+' ZONA 4: BITÁCORAS, ENCUESTAS Y CERTIFICACIÓN (3 TABLAS)
+' ====================================================================
+entity "bitacoras_pedagogicas" as bitacoras_pedagogicas {
+  *id_bitacora : INTEGER <<PK>>
+  --
+  *id_sesion : INTEGER <<FK, UQ, IDX>>
+  *id_mentor : VARCHAR(255) <<IDX>>
+  *temas_cubiertos : JSON
+  *observaciones : TEXT
+  *nivel_dificultad : VARCHAR(20)
+  *hash_firma : VARCHAR(64)
+  *horas_declaradas : FLOAT
+  *visado_administrador : BOOLEAN
+  *created_at : TIMESTAMPTZ
+}
+
+entity "encuestas_calidad" as encuestas_calidad {
+  *id_encuesta : INTEGER <<PK>>
+  --
+  *id_sesion : INTEGER <<FK, IDX, UQ(ses,est)>>
+  *estudiante_email : VARCHAR(255) <<IDX, UQ(ses,est)>>
+  *calificacion_general : INTEGER <<CHECK 1..5>>
+  *dominio_tema : INTEGER <<CHECK 1..5>>
+  *claridad_explicacion : INTEGER <<CHECK 1..5>>
+  *puntualidad : INTEGER <<CHECK 1..5>>
+  comentarios : TEXT
+  *created_at : TIMESTAMPTZ
+}
+
+entity "certificados_horas" as certificados_horas {
+  *id_certificado : INTEGER <<PK>>
+  --
+  *id_mentor : VARCHAR(255) <<IDX, UQ(men,per)>>
+  *codigo_folio : VARCHAR(50) <<UQ, IDX>>
+  *periodo_academico : VARCHAR(20) <<UQ(men,per)>>
+  *horas_acreditadas : FLOAT [CHECK >= 20.0]
+  *hash_firma : VARCHAR(64)
+  *estado : VARCHAR(30)
+  *created_at : TIMESTAMPTZ
+}
+
+' ====================================================================
+' LLAVES FORÁNEAS REALES (SQLAlchemy / PostgreSQL)
+' ====================================================================
+roles ||--o{ usuario_roles : "FK id_rol (CASCADE)"
+asignaturas ||--o{ temas_conceptuales : "FK id_asignatura (CASCADE)"
+versiones_cronograma ||--o| cronograma_activo : "FK id_version"
+
+asignaturas ||--o{ sesiones_mentoria : "FK id_asignatura (RESTRICT)"
+temas_conceptuales ||--o{ sesiones_mentoria : "FK id_tema (RESTRICT)"
+
+asignaturas ||--o{ solicitudes_demanda : "FK id_asignatura (RESTRICT)"
+temas_conceptuales ||--o{ solicitudes_demanda : "FK id_tema (RESTRICT)"
+
+sesiones_mentoria ||--o{ reservas_cupo : "FK id_sesion (CASCADE)"
+sesiones_mentoria ||--o{ asistencias_sesion : "FK id_sesion (CASCADE)"
+sesiones_mentoria ||--o| tokens_asistencia_activos : "FK id_sesion UQ (CASCADE)"
+sesiones_mentoria ||--o| bitacoras_pedagogicas : "FK id_sesion UQ (CASCADE)"
+sesiones_mentoria ||--o{ encuestas_calidad : "FK id_sesion (CASCADE)"
+
+' ====================================================================
+' CORRELACIONES LÓGICAS POR CORREO INSTITUCIONAL (sin FK física)
+' ====================================================================
+perfiles_academicos ..o{ disponibilidades_horarias : "email"
+perfiles_academicos ..o{ usuario_roles : "email"
+perfiles_academicos ..o{ consentimientos_legales : "email"
+perfiles_academicos ..o{ sesiones_mentoria : "mentor_email"
+perfiles_academicos ..o{ certificados_horas : "id_mentor"
+
+legend bottom
+  • Líneas sólidas: Foreign Keys físicas con integridad referencial en PostgreSQL.
+  • Líneas punteadas: Correlación por correo institucional normalizado (@virtual.upt.pe / @upt.pe).
+  • Seguridad: Row Level Security (RLS) habilitado en Supabase; acceso backend con servicio autenticado y bloqueo de roles anon/authenticated en tablas sensibles (auth_rate_limits).
+endlegend
+@enduml

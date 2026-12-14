@@ -1,0 +1,145 @@
+@startuml
+title Diagrama de Paquetes de Arquitectura — Vista de Desarrollo (100% Archivos del Proyecto)\nSistema Web P2P de Mentorías Académicas — EPIS UPT (SAD)
+
+top to bottom direction
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam defaultTextAlignment left
+skinparam packageStyle rectangle
+skinparam packageBorderColor #1C2A59
+skinparam packageFontColor #1C2A59
+skinparam artifactBackgroundColor #FFFFFF
+skinparam artifactBorderColor #64748B
+skinparam artifactFontColor #0F172A
+skinparam ArrowColor #334155
+skinparam nodesep 18
+skinparam ranksep 26
+
+' ====================================================================
+' FRONTEND SPA (React 19 + TypeScript + Vite)
+' ====================================================================
+package "aplicacion/frontend/" as FE #EBF3FB {
+  package "Raíz & Configuración" as FE_Cfg #FFFFFF {
+    artifact "index.html\npackage.json · package-lock.json\nvite.config.ts · eslint.config.js\ntsconfig.json · tsconfig.app.json · tsconfig.node.json" as FE_RootFiles
+  }
+  package "public/" as FE_Pub #FFFFFF {
+    artifact "favicon.svg\nicons.svg" as FE_PublicFiles
+  }
+  package "src/ (Entrada y Estilos)" as FE_SrcRoot #FFFFFF {
+    artifact "main.tsx · App.tsx\nindex.css · vite-env.d.ts" as FE_Entry
+  }
+  package "src/context/" as FE_Ctx #FFFFFF {
+    artifact "AuthContext.tsx" as FE_AuthCtx
+  }
+  package "src/navigation/" as FE_Nav #FFFFFF {
+    artifact "navigationConfig.ts\nnavigationPermissions.ts" as FE_NavFiles
+  }
+  package "src/data/" as FE_Data #FFFFFF {
+    artifact "types.ts" as FE_DataFiles
+  }
+  package "src/components/" as FE_Comp #FFFFFF {
+    package "layout/" as FE_Layout #F8FAFC {
+      artifact "AppLayout.tsx · Header.tsx\nFooter.tsx · RoleNavigation.tsx" as FE_LayoutFiles
+    }
+    package "auth/" as FE_AuthGuard #F8FAFC {
+      artifact "ProtectedView.tsx" as FE_GuardFile
+    }
+    artifact "Vistas Acceso, Perfil y Catálogo:\nLoginOtpView.tsx · ConsentModalView.tsx\nCurriculumCatalogView.tsx · ProfileAvailabilityView.tsx" as FE_ViewsCore
+    artifact "Vistas Mentoreado:\nRecommendationFeedView.tsx · BookingModalView.tsx\nMentoringDemandModalView.tsx · StudentBookingsView.tsx\nPostSessionSurveyModal.tsx · PostSessionSurveyModal.css" as FE_ViewsMentee
+    artifact "Vistas Mentor:\nMentorSessionsView.tsx · OfferPublishView.tsx\nSessionAttendanceView.tsx · BitacoraFormView.tsx\nCertificateDownloadView.tsx" as FE_ViewsMentor
+    artifact "Vistas Administrador y Salud:\nAdminDashboardView.tsx · AdminScheduleUploadView.tsx\nHealthStatus.tsx" as FE_ViewsAdmin
+  }
+  package "src/services/" as FE_Svc #FFFFFF {
+    artifact "Adaptadores REST:\napiClient.ts · authService.ts · consentService.ts\nroleService.ts · profileService.ts · offerService.ts\nrecommendationService.ts · bookingService.ts\nattendanceService.ts · bitacoraService.ts\nsurveyService.ts · certificateService.ts · spacesService.ts" as FE_ApiServices
+    artifact "Utilidades de Dominio:\nserviceMode.ts · availabilityIntervals.ts\nmentoringTime.ts" as FE_UtilServices
+  }
+}
+
+' ====================================================================
+' BACKEND REST API (FastAPI + Python 3.14 + SQLAlchemy 2.0 + Alembic)
+' ====================================================================
+package "aplicacion/backend/" as BE #ECFDF5 {
+  package "Raíz, Config & Utilidades Operativas" as BE_Root #FFFFFF {
+    artifact "pyproject.toml · requirements.txt · alembic.ini\nseed_demo_data.py · seed_expo_showcase.py · fix_sequences.py" as BE_RootFiles
+  }
+  package "scripts/ (Políticas RLS Supabase)" as BE_Scripts #FFFFFF {
+    artifact "supabase_rls_setup.sql\nsupabase_rls_sprint02.sql\nsupabase_rls_sprint04.sql" as BE_RlsSql
+  }
+  package "app/ (Aplicación ASGI)" as BE_App #FAFCFA {
+    artifact "~__init~__.py · main.py (FastAPI + CORS + Quorum Scheduler)" as BE_Main
+
+    package "app/api/v1/" as BE_Api #FFFFFF {
+      artifact "~__init~__.py · api.py (api_router)" as BE_Router
+      package "endpoints/" as BE_Endpoints #F8FAFC {
+        artifact "auth.py · consent.py · roles.py · profiles.py\ncurriculum.py · offers.py · recommendations.py\nbookings.py · quorum.py · spaces.py\nattendance.py · bitacora.py · survey.py\ncertificates.py · simulation.py · health.py\n~__init~__.py" as BE_EpFiles
+      }
+    }
+
+    package "app/core/" as BE_Core #FFFFFF {
+      artifact "~__init~__.py · config.py\nsecurity.py (JWT HS256 / SHA-256)\ndependencies.py (RBAC / Ownership)\nidentity.py (@virtual.upt.pe / @upt.pe)" as BE_CoreFiles
+    }
+
+    package "app/schemas/ (Pydantic v2 DTOs)" as BE_Schemas #FFFFFF {
+      artifact "auth.py · google_auth.py · consent.py · roles.py\nprofile.py · curriculum.py · offer.py\nrecommendation.py · booking.py · spaces.py\nattendance.py · bitacora.py · survey.py · certificate.py" as BE_SchemaFiles
+    }
+
+    package "app/services/ (Lógica de Negocio e Integración)" as BE_Services #FFFFFF {
+      artifact "Servicios de Dominio:\nauth_service.py · consent_service.py · role_service.py\nprofile_service.py · curriculum_service.py · offer_service.py\nrecommendation_service.py · booking_service.py\nattendance_service.py · bitacora_service.py\nsurvey_service.py · certificate_service.py\nschedule_parser_service.py · virtual_room_service.py\ncatalog_support_service.py · resource_service.py\nsimulation_service.py · ~__init~__.py" as BE_DomainSvc
+      artifact "Adaptadores Externos:\nemail_service.py (SMTP TLS)\nstorage_service.py (Local / Supabase)" as BE_ExtSvc
+    }
+
+    package "app/models/ (SQLAlchemy 2.0 ORM — 19 Tablas)" as BE_Models #FFFFFF {
+      artifact "~__init~__.py · auth.py · consent.py · roles.py\nprofile.py · curriculum.py · offer.py · booking.py\nattendance.py · bitacora.py · survey.py\ncertificate.py · schedule.py" as BE_ModelFiles
+    }
+
+    package "app/db/ (Sesión, Seed y Migraciones Alembic)" as BE_Db #FFFFFF {
+      artifact "~__init~__.py · session.py · seed_data.py" as BE_DbCore
+      package "migrations/" as BE_Mig #F8FAFC {
+        artifact "env.py · script.py.mako · README\nversions/001_initial_curriculum_and_auth.py\nversions/002_roles_and_profiles.py\nversions/003_mentoring_offers.py\nversions/004_booking_and_reservations.py\nversions/005_closure_and_advanced_modules.py\nversions/006_align_closure_models.py\nversions/006_auth_rate_limits.py\nversions/007_persist_schedule.py\nversions/008_merge_auth_and_schedule.py" as BE_MigFiles
+      }
+    }
+  }
+}
+
+' ====================================================================
+' INFRAESTRUCTURA EXTERNA
+' ====================================================================
+database "PostgreSQL 16 (Supabase Cloud)\n19 Tablas Relacionales + RLS" as EXT_DB #FFF3E0
+cloud "Servicios Externos\nSMTP Institucional · Google Identity\nGoogle Meet · Supabase Storage" as EXT_Cloud #FFFDE7
+
+' ====================================================================
+' DEPENDENCIAS ENTRE PAQUETES
+' ====================================================================
+FE_RootFiles ..> FE_Entry : build / bootstrap Vite
+FE_Entry ..> FE_AuthCtx : provee sesión JWT
+FE_Entry ..> FE_Nav : resuelve pestañas RBAC
+FE_Entry ..> FE_Comp : monta vistas y modales
+FE_Comp ..> FE_ApiServices : invoca operaciones async
+FE_AuthCtx ..> FE_ApiServices : verifica consentimiento y rol
+FE_ApiServices ..> FE_UtilServices : normaliza tiempo y modo
+FE_ApiServices ..> FE_DataFiles : contratos tipados
+
+FE_ApiServices ==> BE_Router : HTTPS /api/v1/* (JSON / Multipart / PDF)
+
+BE_Main ..> BE_Router : registra 16 routers
+BE_Main ..> BE_DomainSvc : ejecuta cron quórum T-24h
+BE_Router ..> BE_EpFiles : despacha rutas HTTP
+BE_EpFiles ..> BE_CoreFiles : inyecta JWT y RBAC
+BE_EpFiles ..> BE_SchemaFiles : valida entrada/salida
+BE_EpFiles ..> BE_DomainSvc : delega reglas de negocio
+BE_EpFiles ..> BE_DbCore : inyecta sesión BD
+BE_DomainSvc ..> BE_ModelFiles : consultas y locks ACID
+BE_DomainSvc ..> BE_ExtSvc : envío SMTP / archivos
+BE_ModelFiles ..> BE_DbCore : hereda Base ORM
+BE_MigFiles ..> EXT_DB : aplica DDL versionado
+BE_RlsSql ..> EXT_DB : habilita políticas RLS
+BE_DbCore ==> EXT_DB : SQLAlchemy / psycopg3 (TLS)
+BE_ExtSvc ==> EXT_Cloud : SMTP 587 / HTTPS 443
+
+legend bottom
+  Incluye el 100% de archivos fuente, configuración, migraciones Alembic y scripts RLS necesarios para ejecutar el sistema.
+  Se excluyen únicamente directorios generados/caché (.venv, node_modules, ~__pycache~__, dist, coverage) y archivos secretos (.env).
+endlegend
+@enduml

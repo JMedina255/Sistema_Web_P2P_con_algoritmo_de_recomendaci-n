@@ -1,0 +1,65 @@
+@startuml
+title Secuencia a Nivel de Código 06: Cronogramas Oficiales PDF/Excel y Aulas Libres\n(CUS-008 / RF09 / RF10 / RN-06)
+
+autonumber
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam sequenceMessageAlign left
+
+actor "Administrador EPIS /\nEstudiante Mentor" as U
+participant "AdminScheduleUploadView.tsx /\nOfferPublishView.tsx" as UI
+participant "spacesService.ts" as FE
+participant "endpoints/spaces.py\n(/api/v1/spaces)" as EP
+participant "core/dependencies.py" as DEP
+participant "ScheduleParserService\n(schedule_parser_service.py)" as PSVC
+participant "OfferService\n(offer_service.py)" as OSVC
+database "PostgreSQL 16\n(versiones_cronograma,\ncronograma_activo,\nsesiones_mentoria)" as DB
+
+== 1. Importación Administrativa de Cronograma Oficial (PDF / XLS / XLSX) ==
+U -> UI : Arrastra o selecciona archivo (.pdf, .xlsx, .xls)\ny pulsa "Procesar Cronograma"
+UI -> UI : handleProcessSchedule()
+UI -> FE : spacesService.uploadSchedule(selectedFile)
+FE -> EP : POST /api/v1/spaces/import-schedule\nContent-Type: multipart/form-data\nAuthorization: Bearer <JWT Admin>
+EP -> DEP : Depends(require_role("administrador"))
+alt Rol != administrador
+  DEP --> FE : 403 Forbidden
+end
+EP -> EP : content = await file.read()
+EP -> PSVC : ScheduleParserService.procesar_cronograma_administrador(\nfilename, content, reservas_activas, db)
+PSVC -> PSVC : validar_archivo(filename, content)\nVerifica extensión (.pdf, .xlsx, .xls) y tamaño <= MAX_FILE_SIZE
+alt Archivo inválido o excede límite
+  PSVC --> FE : 400 Bad Request
+end
+alt Archivo Excel (.xlsx / .xls)
+  PSVC -> PSVC : extraer_horarios_libres_excel(content)\nDetecta firma OLE_SIGNATURE (xlrd BIFF8) u OpenPyXL (.xlsx)\nMapea grilla de bloques horarios y extrae celdas libres
+else Archivo PDF (.pdf)
+  PSVC -> PSVC : extraer_desde_pdf(content)\nExtrae tablas/texto con pypdf / pdfplumber\nCalcula complemento horario de aulas libres
+end
+PSVC -> DB : BEGIN TRANSACTION\nINSERT INTO versiones_cronograma (archivo, franjas [JSON], creado=UTC_NOW)\nSELECT * FROM cronograma_activo WHERE id = 1 FOR UPDATE\nINSERT/UPDATE cronograma_activo SET id_version = :nueva_version\nCOMMIT
+DB --> PSVC : Nueva versión de cronograma activa
+PSVC --> EP : { estado: "PROCESADO_EXITOSAMENTE", archivo, total_franjas,\nfranjas_libres[], alertas_conflicto[] }
+EP --> FE : 200 OK ScheduleImportResponse
+FE --> UI : Actualiza tabla interactiva de franjas libres y filtros por aula/día
+
+== 2. Consulta de Franjas Libres y Aulas Disponibles por Horario ==
+U -> UI : En "Publicar mentoría" elige modalidad presencial,\nfecha/hora y duración (60 o 90 min)
+UI -> FE : spacesService.getClassrooms(fecha_inicio, duracion_minutos)
+FE -> EP : GET /api/v1/spaces/classrooms?fecha_inicio=...&duracion_minutos=...
+EP -> OSVC : OfferService.available_classrooms(db, start_dt, duration, lock=False)
+OSVC -> PSVC : ScheduleParserService.get_active_slots(dia=dia_semana, db=db)
+PSVC -> DB : SELECT v.franjas FROM cronograma_activo c\nJOIN versiones_cronograma v ON c.id_version = v.id WHERE c.id = 1
+OSVC -> DB : SELECT espacio_asignado, fecha_inicio, duracion_minutos\nFROM sesiones_mentoria\nWHERE modalidad = 'presencial' AND estado IN ('PUBLICADA','CONFIRMADA','QUORUM_INSUFICIENTE')
+OSVC -> OSVC : Filtra aulas cuya franja libre cubre [start, start+duration]\ny resta aulas con solapamiento horario real
+OSVC --> EP : list[str] aulas disponibles sin cruce
+EP --> FE : 200 OK { aulas: [...] }
+FE --> UI : Popula selector de aulas libres EPIS (o mensaje si no hay cupo físico)
+
+opt Consulta general de grilla de franjas libres
+  UI -> FE : spacesService.getFreeSlots(dia, aula)
+  FE -> EP : GET /api/v1/spaces/free-slots?dia=...&aula=...
+  EP -> PSVC : get_active_slots(dia, aula, db)
+  PSVC --> FE : 200 OK { archivo, total, slots[] }
+end
+@enduml

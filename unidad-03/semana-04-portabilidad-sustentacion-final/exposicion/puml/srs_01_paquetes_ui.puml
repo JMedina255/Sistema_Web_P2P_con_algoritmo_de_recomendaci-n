@@ -1,0 +1,143 @@
+@startuml
+title Diagrama de Paquetes de Interfaces (UI) y Casos de Uso\nSistema Web P2P de Mentorías Académicas — EPIS UPT (SRS)
+
+top to bottom direction
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam packageStyle tab
+skinparam packageBorderColor #1C2A59
+skinparam packageFontColor #1C2A59
+skinparam packageFontStyle bold
+skinparam usecaseBackgroundColor #FFFFFF
+skinparam usecaseBorderColor #334155
+skinparam usecaseFontColor #0F172A
+skinparam usecaseFontSize 11
+skinparam ArrowColor #475569
+skinparam nodesep 22
+skinparam ranksep 32
+
+' ====================================================================
+' 1. ACCESO, PRIVACIDAD Y CATÁLOGO COMPARTIDO (Barra superior)
+' ====================================================================
+package "Iniciar sesión" as UI_Auth #EBF3FB {
+  usecase "CUS-001\nSolicitar y verificar\ncódigo OTP 2FA" as UC_OTP
+  usecase "CUS-001\nAutenticar con\nGoogle Workspace" as UC_Google
+}
+
+package "Consentimiento (Modal / Pestaña Legal)" as UI_Consent #FEF3C7 {
+  usecase "CUS-001 (RF02)\nAceptar o revocar\nconsentimiento Ley 29733" as UC_Consent
+}
+
+package "Cursos (Catálogo Público / Admin)" as UI_Cursos #EBF3FB {
+  usecase "CUS-021 (RF05)\nExplorar asignaturas filtro\ny temarios silábicos" as UC_CatView
+  usecase "CUS-021 (RF05)\nCrear, editar o desactivar\ncursos y temas (Admin)" as UC_CatCrud
+}
+
+package "Mi perfil (Mentoreado / Mentor)" as UI_Perfil #EBF3FB {
+  usecase "CUS-005 (RF04)\nEditar ficha académica,\nmaterias y modalidad" as UC_ProfEdit
+  usecase "CUS-005 (RF04)\nConfigurar matriz de\ndisponibilidad 6x11" as UC_Avail
+}
+
+' ====================================================================
+' 2. INTERFACES DEL ESTUDIANTE MENTOREADO
+' ====================================================================
+package "Explorar mentorías" as UI_Explorar #ECFDF5 {
+  package "Subpestaña: Sesiones Recomendadas" as Sub_Offers #FFFFFF {
+    usecase "CUS-002 (RF06)\nExplorar ofertas\nrecomendadas Top-k" as UC_RecOffers
+    usecase "CUS-004 (RF12)\nReservar cupo en\nsesión (Modal)" as UC_Reserve
+  }
+  package "Subpestaña: Mentores Recomendados" as Sub_Mentors #FFFFFF {
+    usecase "CUS-002 (RF06)\nConsultar ranking\nadaptativo de mentores" as UC_RecMentors
+  }
+  package "Modal: Solicitud por Demanda" as Sub_Demand #FFFFFF {
+    usecase "CUS-003 (RF07)\nRegistrar solicitud por\ndemanda insatisfecha" as UC_DemandCreate
+  }
+}
+
+package "Mis reservas" as UI_Reservas #ECFDF5 {
+  usecase "CUS-014 (RF19)\nConsultar historial y\nestado de reservas" as UC_MyBookings
+  usecase "CUS-024 (RF13)\nRatificar asistencia\nantes de T-24h" as UC_Ratify
+  usecase "CUS-017 (RF14)\nDesistir voluntariamente\ny liberar cupo" as UC_CancelBooking
+  usecase "CUS-012 (RF17)\nRegistrar asistencia en\nvivo (PIN/QR TOTP)" as UC_CheckinStudent
+  usecase "CUS-012 / RF20\nEnviar encuesta de\ncalidad 5★ (24h)" as UC_Survey
+}
+
+' ====================================================================
+' 3. INTERFACES DEL ESTUDIANTE MENTOR
+' ====================================================================
+package "Mis sesiones" as UI_Sesiones #EEF2FF {
+  package "Subpestaña: Mis Sesiones Publicadas" as Sub_MySessions #FFFFFF {
+    usecase "CUS-014 (RF19)\nSupervisar aforo,\ninscritos y quórum" as UC_MentorList
+    usecase "CUS-007 (RF16)\nResolver contingencia de\nquórum (Modal)" as UC_Contingency
+    usecase "CUS-012 (RF17)\nEmitir QR/PIN TOTP 30s\ny ver nómina" as UC_MentorAtt
+    usecase "CUS-013 (RF18)\nRegistrar y firmar\nbitácora SHA-256" as UC_Bitacora
+  }
+  package "Subpestaña: Banco de Demanda" as Sub_DemandBank #FFFFFF {
+    usecase "CUS-003 (RF07)\nExplorar solicitudes y\nproponer mentoría dirigida" as UC_DemandBank
+  }
+}
+
+package "Publicar mentoría" as UI_Publicar #EEF2FF {
+  usecase "CUS-006 (RF08)\nPublicar oferta de\nmentoría (>= 24h)" as UC_Publish
+  usecase "CUS-008 (RF09)\nSeleccionar aula libre\no generar sala Meet" as UC_SpaceSelect
+}
+
+package "Mis constancias" as UI_Constancias #EEF2FF {
+  usecase "CUS-018 (RF22)\nConsultar progreso de\nhoras visadas (>= 20h)" as UC_CertProgress
+  usecase "CUS-018 (RF23)\nEmitir y descargar\ncertificado PDF con QR" as UC_CertDownload
+  usecase "CUS-018 (RF23)\nVerificar autenticidad\npor folio QR (Modal)" as UC_CertVerify
+}
+
+' ====================================================================
+' 4. INTERFACES DEL ADMINISTRADOR EPIS
+' ====================================================================
+package "Administración" as UI_Admin #FFF1F2 {
+  package "Subpestaña: Gestión de Roles" as Sub_Roles #FFFFFF {
+    usecase "CUS-010 (RF03)\nConsultar roles, promover\n(RN-03) y revocar Mentor" as UC_Roles
+  }
+  package "Subpestaña: Monitoreo de Quórum" as Sub_Quorum #FFFFFF {
+    usecase "CUS-023 (RF15)\nSupervisar quórum T-24h\ny disparar corte" as UC_QuorumAdmin
+  }
+  package "Subpestaña: Auditoría de Bitácoras" as Sub_Audit #FFFFFF {
+    usecase "CUS-016 (RF26)\nVisar u observar\nbitácoras SHA-256" as UC_AuditBitacora
+  }
+  package "Subpestaña: Catálogo Curricular" as Sub_AdminCat #FFFFFF {
+    usecase "CUS-021 (RF05)\nMantener asignaturas y\ntemas silábicos" as UC_AdminCat
+  }
+  package "Subpestaña: Cronograma de Aulas" as Sub_Schedule #FFFFFF {
+    usecase "CUS-008 (RF10)\nImportar cronograma\nPDF/Excel de aulas libres" as UC_Schedule
+  }
+  package "Subpestaña: Salud del Sistema" as Sub_AdminHealth #FFFFFF {
+    usecase "RNF06 / RNF09\nConsultar estado API\ny latencia PostgreSQL" as UC_AdminHealth
+  }
+}
+
+package "Estado del sistema" as UI_Health #FFF1F2 {
+  usecase "RNF06 / RNF09\nMonitorear disponibilidad\ndel servicio y BD" as UC_HealthTab
+}
+
+' ====================================================================
+' DEPENDENCIAS DE NAVEGACIÓN Y FLUJO ENTRE INTERFACES
+' ====================================================================
+UI_Auth ..> UI_Consent : exige aceptación\nantes de operar
+UI_Explorar ..> UI_Perfil : consume afinidad\ny horarios
+UI_Explorar ..> UI_Reservas : reserva crea\nregistro en bandeja
+UI_Publicar ..> UI_Cursos : selecciona curso\ny tema oficial
+UI_Publicar ..> Sub_Schedule : consulta aulas\nlibres vigentes
+Sub_DemandBank ..> UI_Publicar : prellena oferta\ndirigida (RF07)
+UI_Publicar ..> UI_Sesiones : publica sesión\npara gestión
+Sub_Audit ..> UI_Constancias : visado acredita\nhoras para PDF
+UI_Admin ..> UI_Health : vista dedicada\nde telemetría
+
+legend bottom
+  |= Color de Pestaña (Paquete UI) |= Perfil que accede |
+  |<#EBF3FB> Azul claro | Compartido / Visitante y Autenticados |
+  |<#FEF3C7> Ámbar | Bloqueo Legal Obligatorio (Ley N° 29733) |
+  |<#ECFDF5> Verde menta | Estudiante Mentoreado |
+  |<#EEF2FF> Índigo suave | Estudiante Mentor |
+  |<#FFF1F2> Rosa suave | Administrador EPIS |
+  Cada pestaña principal de la barra de navegación es un paquete; si contiene subpestañas o modales compuestos, se modelan como subpaquetes con sus casos de uso.
+endlegend
+@enduml

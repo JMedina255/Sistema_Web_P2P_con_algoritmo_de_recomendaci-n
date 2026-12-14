@@ -1,0 +1,72 @@
+@startuml
+title Secuencia a Nivel de Código 03: Gestión Administrativa de Roles y Mérito RN-03\n(CUS-010 / RF03 / RN-03)
+
+autonumber
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam sequenceMessageAlign left
+
+actor "Administrador EPIS" as ADM
+participant "AdminDashboardView.tsx" as UI
+participant "roleService.ts" as FE
+participant "endpoints/roles.py\n(/api/v1/roles)" as EP
+participant "core/dependencies.py &\nschemas/roles.py" as DEP
+participant "RoleService\n(role_service.py)" as RSVC
+participant "ProfileService\n(profile_service.py)" as PSVC
+database "PostgreSQL 16\n(roles, usuario_roles,\nperfiles_academicos)" as DB
+
+== 1. Consulta de Roles de un Estudiante ==
+ADM -> UI : Ingresa correo (@virtual.upt.pe o @upt.pe)\ny pulsa "Buscar Estudiante"
+UI -> UI : handleSearchRoles(targetEmail)\nValida endsWith('@virtual.upt.pe') || endsWith('@upt.pe')
+UI -> FE : roleService.getUserRoles(clean)
+FE -> EP : GET /api/v1/roles/users/{email}\nAuthorization: Bearer <JWT Admin>
+EP -> DEP : get_current_user() -> AuthenticatedUser\ncheck_resource_ownership(current_user, email, allow_admin=True)
+EP -> RSVC : RoleService.get_user_roles(db, email)
+RSVC -> RSVC : parse_student_email(clean_email)\nConstruye emails_to_check (alias @virtual.upt.pe <-> @upt.pe)
+RSVC -> DB : SELECT roles.nombre_rol\nFROM roles JOIN usuario_roles ON roles.id_rol = usuario_roles.id_rol\nWHERE usuario_roles.email IN (:emails_to_check)\nAND usuario_roles.activo = TRUE
+DB --> RSVC : Lista de roles activos
+RSVC -> RSVC : Si contiene 'administrador' -> ["administrador"]\nSi no, garantiza 'mentoreado' en lista
+RSVC --> EP : ["mentoreado"] o ["mentoreado", "mentor"]
+EP --> FE : 200 OK UserRolesResponse { email, roles, is_active: true }
+FE --> UI : Renderiza ficha del estudiante y botones Promover / Revocar
+
+== 2. Promoción a Mentor con Validación de Mérito Académico (RN-03) ==
+ADM -> UI : Pulsa "Promover a Mentor"
+UI -> UI : handlePromoteMentor()
+UI -> FE : roleService.promoteToMentor(queriedEmail, adminEmail)
+FE -> EP : POST /api/v1/roles/promote-mentor\n{ email, assigned_by }
+EP -> DEP : PromoteMentorRequest -> validate_upt_email(email)\nVerifica current_user.is_admin
+alt Usuario NO es administrador (intento de autopromoción o terceros)
+  DEP --> FE : 403 Forbidden\n"La autopromoción al rol de mentor no está permitida"
+end
+EP -> RSVC : RoleService.promote_to_mentor(db, payload.email, assigned_by)
+RSVC -> PSVC : ProfileService.get_profile(db, clean_email)
+PSVC -> DB : SELECT * FROM perfiles_academicos WHERE email = :clean_email
+DB --> PSVC : PerfilAcademico { ciclo_actual }
+PSVC --> RSVC : AcademicProfileResponse (ciclo = prof.ciclo_actual)
+alt ciclo < 7 (Violación Regla de Mérito RN-03)
+  RSVC --> EP : HTTPException 400 Bad Request\n{ code: "MERIT_RULE_VIOLATION",\n  message: "reservada para ciclos VII al X" }
+  EP --> FE : 400 Bad Request
+  FE -> FE : extractErrorMessage(errorData)
+  FE --> UI : Muestra alerta roja legible de RN-03
+else ciclo >= 7 (Mérito acreditado)
+  RSVC -> DB : SELECT id_rol FROM roles WHERE nombre_rol = 'mentor'\nSELECT * FROM usuario_roles WHERE email=:e AND id_rol=:r\nINSERT / UPDATE usuario_roles SET activo=TRUE,\nfecha_asignacion=UTC_NOW, asignado_por=:admin\nCOMMIT
+  RSVC -> RSVC : get_user_roles(db, clean_email)
+  RSVC --> EP : RoleOperationResponse { success: true, role: "mentor",\nroles: ["mentoreado", "mentor"] }
+  EP --> FE : 200 OK (JSON)
+  FE --> UI : Actualiza badges y muestra confirmación verde
+end
+
+== 3. Revocación del Rol de Mentor ==
+ADM -> UI : Pulsa "Revocar Rol de Mentor"
+UI -> FE : roleService.revokeMentor(queriedEmail)
+FE -> EP : POST /api/v1/roles/revoke-mentor { email }
+EP -> DEP : RevokeMentorRequest + valida current_user.is_admin
+EP -> RSVC : RoleService.revoke_mentor(db, payload.email, current_user.email)
+RSVC -> DB : UPDATE usuario_roles SET activo = FALSE\nWHERE email = :e AND id_rol = (SELECT id_rol FROM roles WHERE nombre_rol='mentor')\nCOMMIT
+RSVC --> EP : RoleOperationResponse { success: true, roles: ["mentoreado"] }
+EP --> FE : 200 OK (JSON)
+FE --> UI : Actualiza estado de roles en pantalla
+@enduml

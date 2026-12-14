@@ -1,0 +1,69 @@
+@startuml
+title Secuencia a Nivel de Código 04: Perfil Académico y Matriz de Disponibilidad 6x11\n(CUS-005 / RF04)
+
+autonumber
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam sequenceMessageAlign left
+
+actor "Estudiante\n(Mentoreado / Mentor)" as U
+participant "ProfileAvailabilityView.tsx" as UI
+participant "profileService.ts &\navailabilityIntervals.ts" as FE
+participant "endpoints/profiles.py\n(/api/v1/profiles)" as EP
+participant "core/dependencies.py &\nschemas/profile.py" as DEP
+participant "ProfileService\n(profile_service.py)" as SVC
+database "PostgreSQL 16\n(perfiles_academicos,\ndisponibilidades_horarias)" as DB
+
+== 1. Carga Inicial de Perfil y Matriz Horaria ==
+U -> UI : Abre pestaña "Mi perfil"
+par Carga concurrente de perfil, horarios y catálogo
+  UI -> FE : profileService.getProfile(userEmail)
+  FE -> EP : GET /api/v1/profiles/me?email={email}\nAuthorization: Bearer <JWT>
+  EP -> DEP : _resolve_authenticated_email() + check_resource_ownership()
+  EP -> SVC : ProfileService.get_profile(db, email)
+  SVC -> DB : SELECT * FROM perfiles_academicos WHERE email = :clean_email
+  alt Registro encontrado en BD
+    DB --> SVC : PerfilAcademico
+  else Sin perfil previo
+    SVC -> SVC : _default_profile(email) con parse_student_email()
+  end
+  SVC --> FE : 200 OK AcademicProfileResponse
+else
+  UI -> FE : profileService.getAvailability(userEmail)
+  FE -> EP : GET /api/v1/profiles/availability?email={email}\nAuthorization: Bearer <JWT>
+  EP -> SVC : ProfileService.get_availability(db, email)
+  SVC -> DB : SELECT * FROM disponibilidades_horarias\nWHERE email = :clean_email ORDER BY dia_semana, hora_inicio
+  DB --> SVC : list[DisponibilidadHoraria]
+  SVC --> FE : 200 OK AvailabilityResponse { email, slots }
+end
+FE --> UI : Hidrata formulario de perfil y cuadrícula interactiva 6x11 (Lun-Sáb 08:00-20:00)
+
+== 2. Edición y Guardado Atómico (Perfil + Bloques Horarios) ==
+U -> UI : Modifica ciclo, materias de interés, modalidad\ny marca/desmarca celdas en la matriz 6x11
+U -> UI : Pulsa "Guardar Perfil y Disponibilidad"
+UI -> UI : handleSaveAll()
+UI -> FE : availabilityIntervals.mergeSlots(selectedSlots)\nValida elegibilidad local si rol_postulacion == 'mentor'
+
+UI -> FE : profileService.saveProfile(profilePayload)
+FE -> EP : PUT /api/v1/profiles/me\nAuthorization: Bearer <JWT>\n{ email, nombres, apellidos, ciclo_actual, rol_postulacion,\n  materias_interes, temas_seleccionados, biografia, modalidad_preferida }
+EP -> DEP : AcademicProfileUpdate (Pydantic v2: ciclo 1..10,\nvalidate_upt_email) + check_resource_ownership()
+EP -> SVC : ProfileService.update_profile(db, email, payload)
+alt payload.rol_postulacion == "mentor" AND payload.ciclo_actual < 7
+  SVC --> FE : 400 Bad Request (MERIT_RULE_VIOLATION - RN-03)
+end
+SVC -> DB : SELECT * FROM perfiles_academicos WHERE email = :e\nUPDATE o INSERT perfiles_academicos (updated_at=UTC_NOW)\nCOMMIT
+DB --> SVC : PerfilAcademico actualizado
+SVC --> FE : 200 OK AcademicProfileResponse
+
+UI -> FE : profileService.saveAvailability(email, slots)
+FE -> EP : PUT /api/v1/profiles/availability\nAuthorization: Bearer <JWT>\n{ email, slots: [{ dia_semana, hora_inicio, hora_fin }] }
+EP -> DEP : AvailabilityUpdate (valida dia 1..6 y hora_inicio < hora_fin)
+EP -> SVC : ProfileService.update_availability(db, email, payload.slots)
+SVC -> DB : BEGIN TRANSACTION\nDELETE FROM disponibilidades_horarias WHERE email = :clean_email\nINSERT INTO disponibilidades_horarias (...) [bulk por cada slot]\nCOMMIT
+DB --> SVC : Bloques horarios persistidos atómicamente
+SVC --> EP : AvailabilityResponse { email, slots }
+EP --> FE : 200 OK (JSON)
+FE --> UI : Muestra confirmación de guardado (alimenta motor EdRecSys)
+@enduml

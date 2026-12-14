@@ -1,0 +1,104 @@
+@startuml
+title Diagrama de Despliegue — Vista Física y Topología de Red\nSistema Web P2P de Mentorías Académicas — EPIS UPT (SAD)
+
+top to bottom direction
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam nodesep 35
+skinparam ranksep 40
+
+skinparam node {
+  BackgroundColor #F8FAFC
+  BorderColor #1C2A59
+  FontColor #0F172A
+}
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+}
+skinparam database {
+  BackgroundColor #FFF3E0
+  BorderColor #C2410C
+}
+skinparam cloud {
+  BackgroundColor #FFFDE7
+  BorderColor #B45309
+}
+
+' ====================================================================
+' 1. NODO CLIENTE
+' ====================================================================
+node "Dispositivos Cliente (Laboratorios EPIS-UPT / Móviles)" as N_Client #EBF3FB {
+  node "Navegador Web Moderno (Chrome / Edge / Firefox / Safari)" as N_Browser {
+    artifact "SPA Bundle (HTML5 / ES2022 / CSS)" as Art_SPA {
+      component "React 19 + TypeScript 5.6\nVite Build + AuthContext (JWT)\nLector QR WebRTC (html5-qrcode)" as C_SPA
+    }
+  }
+}
+
+' ====================================================================
+' 2. NODO SERVIDOR DE APLICACIÓN
+' ====================================================================
+node "Servidor de Aplicación Cloud (Host Linux / Docker)" as N_Host #ECFDF5 {
+  node "Contenedor Proxy Inverso\n<<Docker: NGINX Alpine>>" as N_Nginx {
+    component "NGINX Reverse Proxy\n• Terminación SSL/TLS 1.3 (:443)\n• Compresión Gzip / Brotli\n• Enrutamiento /api/v1/* y SPA estático" as C_Nginx
+  }
+
+  node "Contenedor Backend API\n<<Docker: Python 3.14-slim>>" as N_Backend {
+    artifact "app.main:app (Uvicorn ASGI :8000)" as Art_API {
+      component "FastAPI REST API (16 Routers v1)\n• CORSMiddleware + Bearer JWT HS256\n• Pydantic v2 + SQLAlchemy 2.0 + psycopg3" as C_FastAPI
+      component "Motor EdRecSys (In-Process)\nSimilitud Coseno + Disponibilidad + Reputación" as C_EdRecSys
+      component "Motor Documental (In-Process)\n• ReportLab (PDF + QR streaming directo)\n• PyPDF / OpenPyXL / xlrd (Parser horarios)" as C_DocEngine
+      component "Planificador Asíncrono (lifespan)\nEvaluación automática de Quórum T-24h" as C_Cron
+    }
+  }
+
+  folder "Volumen Local (opcional dev/fallback)\nuploads/recursos_academicos" as Vol_Local
+}
+
+' ====================================================================
+' 3. SERVICIO ADMINISTRADO DE DATOS (SUPABASE CLOUD)
+' ====================================================================
+node "Plataforma Cloud de Datos\n<<Supabase Managed Cloud>>" as N_Supabase #FFF7ED {
+  component "PgBouncer / Connection Pooler\nSSL/TLS Obligatorio" as C_Pooler
+  database "PostgreSQL 16 Relacional\n• 19 Tablas Normalizadas (3FN)\n• Row Level Security (RLS) activo\n• Cerrojos SELECT ... FOR UPDATE\n• Migraciones Alembic (head 008)" as DB_PG
+  component "Supabase Storage (Bucket opcional)\nRecursos pedagógicos" as C_Storage
+}
+
+' ====================================================================
+' 4. SERVICIOS INSTITUCIONALES Y EXTERNOS
+' ====================================================================
+cloud "Infraestructura Institucional y Terceros" as N_Ext {
+  node "Servidor SMTP Institucional\n(@upt.pe / Gmail Relay)\nPuerto 587 · STARTTLS" as N_SMTP
+  node "Google Identity Services\n(OAuth 2.0 / ID Token JWKS)\nHTTPS :443" as N_GoogleAuth
+  node "Google Meet\nSalas Virtuales 3-4-3\nHTTPS :443" as N_Meet
+}
+
+' ====================================================================
+' ENLACES Y PROTOCOLOS DE COMUNICACIÓN
+' ====================================================================
+C_SPA --> C_Nginx : HTTPS / TLS 1.3 (:443)\nREST JSON, Multipart, PDF stream
+C_SPA ..> N_GoogleAuth : OAuth 2.0 GSI\n(ID Token)
+C_SPA ..> N_Meet : Redirección a sala\nhttps://meet.google.com/xxx-xxxx-xxx
+
+C_Nginx --> C_FastAPI : HTTP/1.1 (:8000)\nRed interna Docker
+
+C_FastAPI --> C_EdRecSys : Llamada in-process
+C_FastAPI --> C_DocEngine : Compilación en memoria
+C_Cron --> C_FastAPI : Ciclo periódico BD
+
+C_FastAPI --> C_Pooler : TCP :5432 / :6543\nPostgreSQL Wire (SSL)
+C_Pooler --> DB_PG : Pool transaccional
+C_FastAPI ..> Vol_Local : I/O local (STORAGE_BACKEND=local)
+C_FastAPI ..> C_Storage : HTTPS REST (STORAGE_BACKEND=supabase)
+
+C_FastAPI --> N_SMTP : SMTP :587 (STARTTLS)\nCódigos OTP 2FA y alertas
+C_FastAPI --> N_GoogleAuth : HTTPS :443\nVerificación criptográfica ID Token
+
+note bottom of N_Host
+  Entorno de demostración en vivo (Desarrollo):
+  Vite Dev Server (localhost:5173) ──HTTP──> Uvicorn ASGI (127.0.0.1:8000) ──SSL:5432──> Supabase PostgreSQL 16
+end note
+@enduml

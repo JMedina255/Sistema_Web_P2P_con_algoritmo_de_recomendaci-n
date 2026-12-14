@@ -1,0 +1,65 @@
+@startuml
+title Secuencia a Nivel de Código 02: Consentimiento Informado Ley N° 29733\n(CUS-001 / RF02 / RN-02)
+
+autonumber
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam sequenceMessageAlign left
+
+actor "Usuario Autenticado" as U
+participant "App.tsx &\nAuthContext.tsx" as CTX
+participant "ConsentModalView.tsx" as UI
+participant "consentService.ts" as FE
+participant "endpoints/consent.py\n(/api/v1/consent)" as EP
+participant "core/dependencies.py" as DEP
+participant "ConsentService\n(consent_service.py)" as SVC
+database "PostgreSQL 16\n(consentimientos_legales)" as DB
+
+== 1. Verificación Automática al Iniciar Sesión / Cargar App ==
+CTX -> FE : consentService.getConsentStatus(user.email)
+FE -> EP : GET /api/v1/consent/status?email={email}\nAuthorization: Bearer <JWT>
+EP -> DEP : get_current_user(authorization)\ncheck_resource_ownership(current_user, owner_email=email, allow_admin=True)
+alt Sin JWT válido o consulta correo de otro usuario sin ser admin
+  DEP --> FE : 401 Unauthorized / 403 Forbidden
+end
+EP -> SVC : ConsentService.get_consent_status(db, email)
+SVC -> DB : SELECT * FROM consentimientos_legales\nWHERE email = :clean_email\nORDER BY consented_at DESC LIMIT 1
+alt Existe registro con accepted=TRUE y terms_version vigente
+  DB --> SVC : ConsentimientoLegal { accepted: True, terms_version, consented_at }
+  SVC --> FE : 200 OK { has_consented: true, terms_version, consented_at }
+  FE --> CTX : setHasConsented(true) -> Habilita navegación completa
+else Sin registros o revocado (accepted=FALSE)
+  DB --> SVC : None / accepted=False
+  SVC --> FE : 200 OK { has_consented: false, terms_version: "2026-II-v1.0" }
+  FE --> CTX : setHasConsented(false)
+  CTX -> UI : Monta overlay modal bloqueante (zIndex 9999)\n<ConsentModalView isModal={true} userEmail={user.email} />
+end
+
+== 2. Aceptación Vinculante de Privacidad (Ley N° 29733) ==
+U -> UI : Marca casilla de aceptación y pulsa "Aceptar y Continuar"
+UI -> UI : handleAccept()
+UI -> FE : consentService.acceptConsent(email, true)
+FE -> EP : POST /api/v1/consent/accept\nAuthorization: Bearer <JWT>\n{ email, accepted: true, terms_version: "2026-II-v1.0" }
+EP -> DEP : check_resource_ownership(current_user, payload.email, allow_admin=True)\nExtrae request.client.host (ip_address) y header User-Agent
+EP -> SVC : ConsentService.accept_consent(db, email, accepted,\nterms_version, ip_address, user_agent)
+SVC -> DB : INSERT INTO consentimientos_legales\n(email, terms_version, accepted=TRUE,\nconsented_at=UTC_NOW, ip_address, user_agent)\nCOMMIT
+DB --> SVC : Registro inmutable persistido (id_consentimiento)
+SVC --> EP : ConsentStatusResponse { email, has_consented: true,\nterms_version, consented_at }
+EP --> FE : 200 OK (JSON)
+FE --> UI : onConsentAccepted() -> CTX.setHasConsented(true)
+UI --> U : Cierra modal bloqueante y libera acceso a la plataforma
+
+== 3. Rechazo o Revocación Posterior ==
+alt Usuario rechaza en modal o revoca en pestaña Consentimiento
+  U -> UI : Pulsa "Rechazar / Revocar Consentimiento"
+  UI -> FE : consentService.revokeConsent(email)
+  FE -> EP : POST /api/v1/consent/revoke\nAuthorization: Bearer <JWT>\n{ email }
+  EP -> DEP : check_resource_ownership(...)
+  EP -> SVC : ConsentService.revoke_consent(db, email)
+  SVC -> DB : INSERT INTO consentimientos_legales\n(email, terms_version, accepted=FALSE, consented_at=UTC_NOW)\nCOMMIT
+  SVC --> FE : 200 OK { has_consented: false }
+  FE --> CTX : handleLogout() -> Limpia JWT y redirige a Login
+end
+@enduml

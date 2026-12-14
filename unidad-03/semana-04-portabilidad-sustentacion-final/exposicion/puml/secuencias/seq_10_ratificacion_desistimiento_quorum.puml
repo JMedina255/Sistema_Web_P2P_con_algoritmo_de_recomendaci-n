@@ -1,0 +1,75 @@
+@startuml
+title Secuencia a Nivel de Código 10: Ratificación T-24h, Desistimiento, Quórum y Contingencias\n(CUS-024 / CUS-017 / CUS-023 / CUS-007 / RF13–RF16 / RN-08–RN-10)
+
+autonumber
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam sequenceMessageAlign left
+
+actor "Mentoreado / Mentor /\nAdmin / Scheduler" as ACT
+participant "StudentBookingsView /\nMentorSessionsView /\nAdminDashboardView" as UI
+participant "main.py\n(_quorum_scheduler_loop)" as CRON
+participant "endpoints/bookings.py,\nquorum.py & offers.py" as EP
+participant "BookingService\n(booking_service.py)" as BSVC
+participant "OfferService\n(offer_service.py)" as OSVC
+participant "EmailService\n(email_service.py)" as MAIL
+database "PostgreSQL 16\n(sesiones_mentoria,\nreservas_cupo)" as DB
+
+== 1. Ratificación Obligatoria Antes de T-24h (CUS-024 / RF13 / RN-08) ==
+ACT -> UI : Mentoreado pulsa "Ratificar Asistencia" en StudentBookingsView
+UI -> EP : POST /api/v1/bookings/{id_reserva}/confirm\nAuthorization: Bearer <JWT>
+EP -> BSVC : BookingService.confirm_attendance(db, id_reserva, caller_email, is_admin)
+BSVC -> DB : SELECT * FROM reservas_cupo WHERE id_reserva=:id FOR UPDATE\nSELECT * FROM sesiones_mentoria WHERE id_sesion=:s FOR UPDATE
+alt Reserva no pertenece al usuario / estado != PENDIENTE_CONFIRMACION / fecha_inicio <= now+24h
+  BSVC -> DB : ROLLBACK
+  BSVC --> UI : 403 FORBIDDEN | 400 INVALID_STATUS_TRANSITION | 400 WINDOW_CLOSED_T24H
+end
+BSVC -> DB : UPDATE reservas_cupo SET estado='CONFIRMADA',\nfecha_ratificacion=UTC_NOW, updated_at=UTC_NOW\nCOMMIT
+BSVC --> UI : 200 OK { estado: "CONFIRMADA", fecha_ratificacion }
+
+== 2. Desistimiento Voluntario y Liberación de Cupo (CUS-017 / RF14 / RN-10) ==
+ACT -> UI : Mentoreado pulsa "Desistir / Cancelar" e ingresa motivo
+UI -> EP : POST /api/v1/bookings/{id_reserva}/cancel\n{ motivo_cancelacion }
+EP -> BSVC : BookingService.cancel_reservation(db, id_reserva, payload, caller_email, is_admin)
+BSVC -> DB : SELECT * FROM reservas_cupo WHERE id_reserva=:id FOR UPDATE\nValida propiedad y que no esté ya cancelada (ALREADY_CANCELLED)
+BSVC -> DB : UPDATE reservas_cupo SET estado='CANCELADA_USUARIO',\nmotivo_cancelacion=:motivo, updated_at=UTC_NOW\nCOMMIT
+BSVC --> UI : 200 OK (cupo restituido instantáneamente al aforo)
+
+== 3. Evaluación Automática de Quórum a T-24h (CUS-023 / RF15 / RN-09) ==
+alt Ejecución desatendida en segundo plano (lifespan)
+  CRON -> BSVC : await asyncio.sleep(SCHEDULER_INTERVAL_MINUTES)\nBookingService.evaluate_quorum_for_all_active_sessions(db)
+else Disparo manual desde Panel Admin (Monitoreo de Quórum)
+  ACT -> UI : Admin abre pestaña Quórum / ejecuta corte
+  UI -> EP : GET /api/v1/quorum/overview\no POST /api/v1/quorum/evaluate-all\no POST /api/v1/quorum/evaluate/{id_sesion}
+  EP -> BSVC : get_quorum_overview(db) / evaluate_all_active_quorums(db)
+end
+loop Por cada SesionMentoria en estado 'PUBLICADA' con fecha_inicio <= now + 24h
+  BSVC -> DB : SELECT * FROM sesiones_mentoria WHERE id_sesion=:s FOR UPDATE\nUPDATE reservas_cupo SET estado='CANCELADA_NO_CONFIRMADA'\nWHERE id_sesion=:s AND estado='PENDIENTE_CONFIRMACION'
+  BSVC -> DB : SELECT COUNT(*) FROM reservas_cupo\nWHERE id_sesion=:s AND estado='CONFIRMADA'
+  BSVC -> BSVC : quorum_minimo = ceil(aforo_maximo * QUORUM_MINIMUM_PERCENTAGE / 100) [50%]
+  alt ratificados >= quorum_minimo
+    BSVC -> DB : UPDATE sesiones_mentoria SET estado='CONFIRMADA',\nquorumevaluated_at=UTC_NOW\nCOMMIT
+    BSVC -> MAIL : send_session_confirmation_email(...)
+  else ratificados < quorum_minimo
+    BSVC -> DB : UPDATE sesiones_mentoria SET estado='QUORUM_INSUFICIENTE',\nquorumevaluated_at=UTC_NOW\nCOMMIT
+    BSVC -> MAIL : send_quorum_alert_email(mentor_email, ...)
+  end
+end
+
+== 4. Resolución de Contingencia por el Mentor (CUS-007 / RF16 / RN-10) ==
+ACT -> UI : Mentor abre modal "Resolver Contingencia" en sesión QUORUM_INSUFICIENTE
+UI -> EP : POST /api/v1/offers/{id_sesion}/quorum-decision\n{ decision: "PROCEED" | "RESCHEDULE" | "CANCEL",\n  new_start_time?, reason? }
+EP -> OSVC : OfferService.resolve_quorum_decision(db, id_sesion, payload, caller_email, is_admin)
+OSVC -> DB : SELECT * FROM sesiones_mentoria WHERE id_sesion=:s\nValida mentor dueño y estado == 'QUORUM_INSUFICIENTE'
+alt decision == "PROCEED"
+  OSVC -> DB : UPDATE sesiones_mentoria SET estado='CONFIRMADA' -> COMMIT
+else decision == "RESCHEDULE" (exige new_start_time > now + 24h)
+  OSVC -> OSVC : Valida antelación > 24h y disponibilidad de aula si presencial
+  OSVC -> DB : UPDATE sesiones_mentoria SET estado='PUBLICADA',\nfecha_inicio=:nueva_fecha, quorumevaluated_at=NULL -> COMMIT
+else decision == "CANCEL" (exige motivo obligatorio)
+  OSVC -> DB : UPDATE sesiones_mentoria SET estado='CANCELADA_QUORUM'\nUPDATE reservas_cupo SET estado='CANCELADA_SISTEMA_QUORUM' -> COMMIT
+end
+OSVC --> UI : 200 OK { estado_nuevo, mensaje }
+@enduml

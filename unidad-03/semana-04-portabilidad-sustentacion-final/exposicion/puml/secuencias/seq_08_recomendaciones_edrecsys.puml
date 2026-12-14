@@ -1,0 +1,64 @@
+@startuml
+title Secuencia a Nivel de Código 08: Motor Híbrido EdRecSys, Explicabilidad y Simulación\n(CUS-002 / RF06 / RN-03 / RN-04 / RN-11 / RNF03)
+
+autonumber
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam sequenceMessageAlign left
+
+actor "Estudiante Mentoreado" as STU
+participant "RecommendationFeedView.tsx" as UI
+participant "recommendationService.ts" as FE
+participant "endpoints/recommendations.py\n& endpoints/simulation.py" as EP
+participant "RecommendationService\n(recommendation_service.py)" as RSVC
+participant "SimulationService\n(simulation_service.py)" as SSVC
+database "PostgreSQL 16\n(perfiles_academicos,\ndisponibilidades_horarias,\nsesiones_mentoria,\nreservas_cupo,\nencuestas_calidad)" as DB
+
+== 1. Subpestaña: Sesiones Recomendadas Top-k (Ofertas) ==
+STU -> UI : Abre "Explorar mentorías" (activeTab == 'offers')\no cambia filtro de asignatura / top_k
+UI -> FE : recommendationService.getRecommendedOffers(menteeEmail, topK, courseId)
+FE -> EP : GET /api/v1/recommendations/offers?mentee_email={e}&top_k=5&id_asignatura=...
+EP -> RSVC : RecommendationService.recommend_offers(mentee_email, top_k, id_asignatura, db)
+RSVC -> DB : Consulta PerfilAcademico y DisponibilidadHoraria del mentoreado\nConsulta SesionMentoria WHERE estado='PUBLICADA' AND fecha_inicio > now+24h\nCuenta cupos ocupados en reservas_cupo (estado IN PENDIENTE/CONFIRMADA)\nConsulta perfiles, roles y calificaciones de encuestas_calidad de cada mentor
+loop Por cada sesión candidata con vacantes disponibles
+  RSVC -> RSVC : compute_candidate_score(\nmentee_courses, mentee_topics, mentee_slots, mentee_modality,\ncandidate_courses, candidate_topics, candidate_slots, candidate_modality,\ncandidate_cycle, offer_time, offer_duration_minutes, candidate_authorized)
+  note right of RSVC
+    Fórmula híbrida determinista EdRecSys:
+    1. Filtro estricto mérito RN-03 (ciclo >= 7 o rol autorizado)
+    2. Similitud temática Jaccard/Dice (WEIGHT_TOPIC = 0.40)
+    3. Solapamiento de agenda semanal (WEIGHT_SCHEDULE = 0.35)
+    4. Compatibilidad de modalidad (WEIGHT_MODALITY = 0.15)
+    5. Afinidad curricular + factor curso crítico RN-11 (WEIGHT_CURRICULAR = 0.10)
+    6. Desempate determinista por puntaje y fecha_inicio
+  end note
+end
+RSVC -> RSVC : Ordena descendente por final_score y recorta [:top_k]\nConstruye ScoreBreakdown + institutional_summary explicable
+RSVC --> EP : OfferRecommendationListResponse { recommendations_count, items[] }
+EP --> FE : 200 OK (JSON)
+FE --> UI : Renderiza tarjetas con % afinidad, desglose de puntajes,\ncupos libres y botón "Reservar Cupo"
+
+== 2. Subpestaña: Mentores Recomendados Top-k ==
+STU -> UI : Cambia a subpestaña "Mentores Recomendados" (activeTab == 'mentors')
+UI -> FE : recommendationService.getRecommendedMentors(menteeEmail, topK)
+FE -> EP : GET /api/v1/recommendations/mentors?mentee_email={e}&top_k=5
+EP -> RSVC : RecommendationService.recommend_mentors(mentee_email, top_k, db)
+RSVC -> RSVC : get_candidate_mentors(db) -> filtra perfiles ciclo >= 7 + horarios
+RSVC -> RSVC : Evalúa compute_candidate_score() para cada mentor\ny ordena ranking Top-k
+RSVC --> FE : 200 OK MentorRecommendationListResponse
+
+== 3. Explicabilidad Puntual y Benchmark Algorítmico (QA / Auditoría) ==
+opt Consulta explicación puntual de emparejamiento
+  FE -> EP : POST /api/v1/recommendations/explain { mentee_email, mentor_email, id_oferta }
+  EP -> RSVC : RecommendationService.explain_score(...)
+  RSVC --> FE : 200 OK ExplainResponse (desglose vectorial + justificación)
+end
+
+opt Ejecución de Testbench P@3 / P@5 / Determinismo (RNF03)
+  FE -> EP : GET /api/v1/recommendations/simulation/testbench\no GET /api/v1/simulation/benchmark
+  EP -> SSVC : SimulationService.run_benchmark()
+  SSVC -> SSVC : generate_synthetic_cohorts()\nevaluate_precision_at_k([3, 5])\nevaluate_edge_cases()\nevaluate_deterministic_ordering(runs=5)
+  SSVC --> FE : 200 OK { precision_at_3, precision_at_5, avg_latency_ms, edge_cases }
+end
+@enduml
