@@ -1,0 +1,118 @@
+{
+  "fecha": "2026-11-21",
+  "navegador": "157.0.8103.80",
+  "google": [
+    {
+      "origin": "http://localhost:5173",
+      "clientIdCoincide": true,
+      "estado": 403,
+      "ruta": "/gsi/button",
+      "ventana": "https://accounts.google.com/v3/signin/identifier",
+      "pantallaDeIdentificacion": true
+    },
+    {
+      "origin": "http://127.0.0.1:5173",
+      "clientIdCoincide": true,
+      "estado": 403,
+      "ruta": "/gsi/button",
+      "ventana": "https://accounts.google.com/v3/signin/identifier",
+      "pantallaDeIdentificacion": true
+    }
+  ],
+  "googleManual": "El usuario confirmó el inicio de sesión completo con su cuenta. Playwright recorrió ambos orígenes hasta la pantalla de identificación del cliente institucional.",
+  "respuestasObservadas": [
+    {
+      "ruta": "/api/v1/consent/status",
+      "estado": 200
+    },
+    {
+      "ruta": "/api/v1/curriculum/courses",
+      "estado": 200
+    },
+    {
+      "ruta": "/api/v1/bookings/requests",
+      "estado": 200
+    },
+    {
+      "ruta": "/api/v1/offers",
+      "estado": 200
+    },
+    {
+      "ruta": "/api/v1/recommendations/offers",
+      "estado": 200
+    },
+    {
+      "ruta": "/api/v1/spaces/free-slots",
+      "estado": 200
+    },
+    {
+      "ruta": "/api/v1/spaces/import-schedule",
+      "estado": 200
+    },
+    {
+      "ruta": "/api/v1/spaces/import-schedule",
+      "estado": 400
+    },
+    {
+      "ruta": "/api/v1/sessions/4/attendance/token",
+      "estado": 200
+    },
+    {
+      "ruta": "/api/v1/sessions/4/attendance",
+      "estado": 200
+    },
+    {
+      "ruta": "/api/v1/bookings/reserve",
+      "estado": 201
+    },
+    {
+      "ruta": "/api/v1/bookings/my-reservations",
+      "estado": 200
+    },
+    {
+      "ruta": "/api/v1/sessions/4/attendance/check-in",
+      "estado": 200
+    },
+    {
+      "ruta": "/api/v1/profiles/me",
+      "estado": 200
+    },
+    {
+      "ruta": "/api/v1/profiles/availability",
+      "estado": 200
+    },
+    {
+      "ruta": "/api/v1/sessions/6/survey",
+      "estado": 201
+    },
+    {
+      "ruta": "/api/v1/sessions/6/survey",
+      "estado": 409
+    },
+    {
+      "ruta": "/api/v1/certificates/summary",
+      "estado": 200
+    },
+    {
+      "ruta": "/api/v1/certificates/1/download",
+      "estado": 200
+    },
+    {
+      "ruta": "/api/v1/certificates/generate",
+      "estado": 201
+    },
+    {
+      "ruta": "/api/v1/certificates/2/download",
+      "estado": 200
+    }
+  ],
+  "excepcionesDePagina": 0,
+  "medicionMovil": {
+    "viewport": 390,
+    "areaUtil": 375,
+    "documento": 375,
+    "cabecera": 375,
+    "filtro": 327,
+    "curso": "Algoritmos y Estructuras de Datos (ALGO-202)"
+  }
+}

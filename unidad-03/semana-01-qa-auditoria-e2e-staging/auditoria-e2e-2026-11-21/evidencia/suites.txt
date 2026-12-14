@@ -1,0 +1,28 @@
+Pytest
+354 passed, 4 warnings in 6.75s
+
+Vitest
+ FAIL  src/services/__tests__/bookingService.test.ts > bookingService (T-23 / Sprint 05 Fase 1 - RF12 / RF13 / RF14 / RN-08 / RN-10) > 4. Fachada bookingService (Modos mock y api) > ejecuta confirmAttendance y cancelReservation mediante la fachada en modo mock
+BookingException: WINDOW_CLOSED_T24H: El desistimiento voluntario debe realizarse con más de 24 horas de anticipación al inicio de la sesión (RN-08 / RN-10).
+ ❯ MockBookingAdapter.cancelReservation src/services/bookingService.ts:982:15
+    980|       const diffMs = startTime - now;
+    981|       if (diffMs <= 24 * 3600 * 1000) {
+    982|         throw new BookingException(
+       |               ^
+    983|           'WINDOW_CLOSED_T24H',
+    984|           'WINDOW_CLOSED_T24H: El desistimiento voluntario debe realiz…
+ ❯ Object.cancelReservation src/services/bookingService.ts:1159:34
+ ❯ src/services/__tests__/bookingService.test.ts:862:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 36 passed (37)
+      Tests  1 failed | 362 passed (363)
+   Start at  03:35:47
+   Duration  24.61s (environment 74%, setup 14%, tests 9%, transform 1%, import 1%)
+
+Environment  jsdom was created 37 times · 321.08s total, 74% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

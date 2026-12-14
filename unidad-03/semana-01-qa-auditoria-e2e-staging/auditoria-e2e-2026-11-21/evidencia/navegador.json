@@ -1,0 +1,2847 @@
+[
+  {
+    "n": 1,
+    "entorno": "migraciones",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/gsi/button",
+    "method": "GET",
+    "status": 403
+  },
+  {
+    "n": 2,
+    "entorno": "migraciones",
+    "role": "estudiante",
+    "k": "console",
+    "message": "Failed to load resource: the server responded with a status of 403 ()"
+  },
+  {
+    "n": 3,
+    "entorno": "migraciones",
+    "role": "admin",
+    "k": "http",
+    "path": "/gsi/button",
+    "method": "GET",
+    "status": 403
+  },
+  {
+    "n": 4,
+    "entorno": "migraciones",
+    "role": "mentor",
+    "k": "http",
+    "path": "/gsi/button",
+    "method": "GET",
+    "status": 403
+  },
+  {
+    "n": 5,
+    "entorno": "migraciones",
+    "role": "admin",
+    "k": "console",
+    "message": "Failed to load resource: the server responded with a status of 403 ()"
+  },
+  {
+    "n": 6,
+    "entorno": "migraciones",
+    "role": "mentor",
+    "k": "console",
+    "message": "Failed to load resource: the server responded with a status of 403 ()"
+  },
+  {
+    "n": 7,
+    "entorno": "migraciones",
+    "role": "estudiante",
+    "k": "console",
+    "message": "[GSI_LOGGER]: The given origin is not allowed for the given client ID."
+  },
+  {
+    "n": 8,
+    "entorno": "migraciones",
+    "role": "admin",
+    "k": "console",
+    "message": "[GSI_LOGGER]: The given origin is not allowed for the given client ID."
+  },
+  {
+    "n": 9,
+    "entorno": "migraciones",
+    "role": "mentor",
+    "k": "console",
+    "message": "[GSI_LOGGER]: The given origin is not allowed for the given client ID."
+  },
+  {
+    "n": 10,
+    "entorno": "migraciones",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/auth/otp/request",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 11,
+    "entorno": "migraciones",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/auth/otp/request",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 12,
+    "entorno": "migraciones",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/auth/otp/request",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 13,
+    "entorno": "migraciones",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/auth/otp/verify",
+    "method": "POST",
+    "status": 400,
+    "detail": "{\"detail\":{\"code\":\"OTP_EXPIRED\",\"message\":\"El código de verificación ha expirado (plazo máximo de 5 minutos según RNF01). Solicita uno nuevo.\"}}"
+  },
+  {
+    "n": 14,
+    "entorno": "migraciones",
+    "role": "estudiante",
+    "k": "console",
+    "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+    "n": 15,
+    "entorno": "migraciones",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/auth/otp/verify",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 16,
+    "entorno": "migraciones",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/auth/otp/verify",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 17,
+    "entorno": "migraciones",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/auth/otp/verify",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 18,
+    "entorno": "migraciones",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 19,
+    "entorno": "migraciones",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 20,
+    "entorno": "migraciones",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 21,
+    "entorno": "migraciones",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 22,
+    "entorno": "migraciones",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 23,
+    "entorno": "migraciones",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 24,
+    "entorno": "migraciones",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 25,
+    "entorno": "migraciones",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 26,
+    "entorno": "migraciones",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 27,
+    "entorno": "migraciones",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 28,
+    "entorno": "migraciones",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 29,
+    "entorno": "migraciones",
+    "role": "admin",
+    "k": "console",
+    "message": "Access to fetch at '[URL] from origin 'http://127.0.0.1:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+  },
+  {
+    "n": 30,
+    "entorno": "migraciones",
+    "role": "admin",
+    "k": "failed",
+    "url": "http://localhost:8000/api/v1/bitacoras",
+    "error": "net::ERR_FAILED"
+  },
+  {
+    "n": 31,
+    "entorno": "migraciones",
+    "role": "admin",
+    "k": "console",
+    "message": "Failed to load resource: net::ERR_FAILED"
+  },
+  {
+    "n": 32,
+    "entorno": "migraciones",
+    "role": "mentor",
+    "k": "console",
+    "message": "Access to fetch at '[URL] from origin 'http://127.0.0.1:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+  },
+  {
+    "n": 33,
+    "entorno": "migraciones",
+    "role": "mentor",
+    "k": "failed",
+    "url": "http://localhost:8000/api/v1/certificates/summary",
+    "error": "net::ERR_FAILED"
+  },
+  {
+    "n": 34,
+    "entorno": "migraciones",
+    "role": "mentor",
+    "k": "console",
+    "message": "Failed to load resource: net::ERR_FAILED"
+  },
+  {
+    "n": 35,
+    "entorno": "migraciones",
+    "role": "mentor",
+    "k": "console",
+    "message": "Access to fetch at '[URL] from origin 'http://127.0.0.1:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+  },
+  {
+    "n": 36,
+    "entorno": "migraciones",
+    "role": "mentor",
+    "k": "failed",
+    "url": "http://localhost:8000/api/v1/certificates/summary",
+    "error": "net::ERR_FAILED"
+  },
+  {
+    "n": 37,
+    "entorno": "migraciones",
+    "role": "mentor",
+    "k": "console",
+    "message": "Failed to load resource: net::ERR_FAILED"
+  },
+  {
+    "n": 38,
+    "entorno": "migraciones",
+    "role": "consentimiento",
+    "k": "http",
+    "path": "/api/v1/auth/otp/request",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 39,
+    "entorno": "migraciones",
+    "role": "consentimiento",
+    "k": "failed",
+    "url": "https://accounts.google.com/gsi/button",
+    "error": "net::ERR_ABORTED"
+  },
+  {
+    "n": 40,
+    "entorno": "migraciones",
+    "role": "consentimiento",
+    "k": "http",
+    "path": "/api/v1/auth/otp/verify",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 41,
+    "entorno": "migraciones",
+    "role": "consentimiento",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 42,
+    "entorno": "migraciones",
+    "role": "consentimiento",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 43,
+    "entorno": "migraciones",
+    "role": "consentimiento",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 44,
+    "entorno": "migraciones",
+    "role": "consentimiento",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 45,
+    "entorno": "migraciones",
+    "role": "consentimiento",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 46,
+    "entorno": "migraciones",
+    "role": "consentimiento",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 47,
+    "entorno": "migraciones",
+    "role": "consentimiento",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 48,
+    "entorno": "migraciones",
+    "role": "consentimiento",
+    "k": "http",
+    "path": "/api/v1/consent/accept",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 49,
+    "entorno": "migraciones",
+    "role": "consentimiento",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 50,
+    "entorno": "migraciones",
+    "role": "consentimiento",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 51,
+    "entorno": "migraciones",
+    "role": "consentimiento",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 52,
+    "entorno": "migraciones",
+    "role": "consentimiento",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 53,
+    "entorno": "migraciones",
+    "role": "consentimiento",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 54,
+    "entorno": "migraciones",
+    "role": "consentimiento",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 55,
+    "entorno": "migraciones",
+    "role": "consentimiento",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 56,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 57,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 58,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 59,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 60,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 61,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 62,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 63,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 64,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 65,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 66,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 67,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 68,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/certificates/summary",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 69,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 70,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/certificates/summary",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 71,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 72,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 73,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/spaces/free-slots",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 74,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/spaces/free-slots",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 75,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/certificates/summary",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 76,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/certificates/summary",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 77,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 78,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 79,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 80,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 81,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 82,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 83,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 84,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/3",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 85,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/4",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 86,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/2",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 87,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/5",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 88,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/3",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 89,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 90,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/5",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 91,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/4",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 92,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/2",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 93,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/spaces/import-schedule",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 94,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/spaces/import-schedule",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 95,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/certificates/1/download",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 96,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/spaces/import-schedule",
+    "method": "POST",
+    "status": 400,
+    "detail": "{\"detail\":\"Extensión '.txt' no soportada. Solo se admiten archivos oficiales en Excel (.xlsx) y PDF (.pdf).\"}"
+  },
+  {
+    "n": 97,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "console",
+    "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+    "n": 98,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 99,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 100,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 101,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 102,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 103,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/profiles/me",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 104,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/profiles/availability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 105,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 106,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/profiles/me",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 107,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/profiles/availability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 108,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/reserve",
+    "method": "POST",
+    "status": 201
+  },
+  {
+    "n": 109,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 110,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 111,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 112,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 113,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/my-reservations",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 114,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/my-reservations",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 115,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/profiles/availability",
+    "method": "PUT",
+    "status": 200
+  },
+  {
+    "n": 116,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/profiles/me",
+    "method": "PUT",
+    "status": 200
+  },
+  {
+    "n": 117,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 118,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 119,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 120,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 121,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 122,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 123,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 124,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/sessions/5/survey",
+    "method": "POST",
+    "status": 403,
+    "detail": "{\"detail\":\"SURVEY_NOT_ELIGIBLE: Solo los estudiantes cuya asistencia efectiva fue validada por el mentor pueden evaluar la sesión\"}"
+  },
+  {
+    "n": 125,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "console",
+    "message": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+    "n": 126,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "POST",
+    "status": 201
+  },
+  {
+    "n": 127,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 128,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 129,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 130,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 131,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 132,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 133,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance/token",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 134,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 135,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance/token",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 136,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance/check-in",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 137,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 138,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/4/bitacora",
+    "method": "POST",
+    "status": 201
+  },
+  {
+    "n": 139,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 140,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 141,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 142,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 143,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 144,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 145,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 146,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/4",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 147,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "POST",
+    "status": 201
+  },
+  {
+    "n": 148,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/my-reservations",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 149,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/my-reservations",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 150,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 151,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance/token",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 152,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance/token",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 153,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 154,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 155,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 156,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 157,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/profiles/me",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 158,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/profiles/availability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 159,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 160,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/profiles/me",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 161,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 162,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/profiles/availability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 163,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/profiles/availability",
+    "method": "PUT",
+    "status": 200
+  },
+  {
+    "n": 164,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/profiles/me",
+    "method": "PUT",
+    "status": 200
+  },
+  {
+    "n": 165,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 166,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 167,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 168,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 169,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/profiles/me",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 170,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/profiles/availability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 171,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 172,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/profiles/me",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 173,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/profiles/availability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 174,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 175,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 176,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 177,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 178,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 179,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 180,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 181,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 182,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "POST",
+    "status": 201
+  },
+  {
+    "n": 183,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 184,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 185,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 186,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 187,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 188,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/32/confirm",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 189,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/my-reservations",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 190,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 191,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 192,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/bitacoras",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 193,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/bitacoras",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 194,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/sessions/5/survey",
+    "method": "POST",
+    "status": 201
+  },
+  {
+    "n": 195,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 196,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance/token",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 197,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 198,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance/token",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 199,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 200,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 201,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 202,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/3",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 203,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/2",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 204,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/4",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 205,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/5",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 206,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 207,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/3",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 208,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/2",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 209,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/4",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 210,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/5",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 211,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/my-reservations",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 212,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/my-reservations",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 213,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/sessions/5/survey",
+    "method": "POST",
+    "status": 409,
+    "detail": "{\"detail\":\"DUPLICATE_SURVEY_SUBMISSION: Ya has registrado tu evaluación para esta sesión de mentoría.\"}"
+  },
+  {
+    "n": 214,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "console",
+    "message": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+  },
+  {
+    "n": 215,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/bitacoras/25/visar",
+    "method": "POST",
+    "status": 400,
+    "detail": "{\"detail\":\"INVALID_SESSION_STATE: Solo se pueden visar bitácoras de sesiones concluidas con bitácora registrada (estado actual: FINALIZADA).\"}"
+  },
+  {
+    "n": 216,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "console",
+    "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+    "n": 217,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance/token",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 218,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance/token",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 219,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 220,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 221,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 222,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 223,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 224,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance/token",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 225,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance/token",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 226,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/auth/otp/request",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 227,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "failed",
+    "url": "https://accounts.google.com/gsi/button",
+    "error": "net::ERR_ABORTED"
+  },
+  {
+    "n": 228,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/auth/otp/verify",
+    "method": "POST",
+    "status": 400,
+    "detail": "{\"detail\":{\"code\":\"OTP_INVALID\",\"message\":\"Código OTP incorrecto. Verifica los 6 dígitos remitidos.\"}}"
+  },
+  {
+    "n": 229,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "console",
+    "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+    "n": 230,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/auth/otp/verify",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 231,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 232,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 233,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 234,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 235,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 236,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 237,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 238,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/consent/accept",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 239,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 240,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 241,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 242,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 243,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 244,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 245,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 246,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance/token",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 247,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/sessions/3/attendance/token",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 248,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/bookings/session/1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 249,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/spaces/free-slots",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 250,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/spaces/free-slots",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 251,
+    "entorno": "modelos",
+    "role": "google-localhost",
+    "k": "http",
+    "path": "/gsi/button",
+    "method": "GET",
+    "status": 403
+  },
+  {
+    "n": 252,
+    "entorno": "modelos",
+    "role": "google-localhost",
+    "k": "console",
+    "message": "Failed to load resource: the server responded with a status of 403 ()"
+  },
+  {
+    "n": 253,
+    "entorno": "modelos",
+    "role": "google-localhost",
+    "k": "console",
+    "message": "[GSI_LOGGER]: The given origin is not allowed for the given client ID."
+  },
+  {
+    "n": 254,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 255,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 256,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 257,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 258,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 259,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 260,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 261,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "POST",
+    "status": 201
+  },
+  {
+    "n": 262,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 263,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 264,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 265,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 266,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 267,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 268,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/spaces/free-slots",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 269,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/spaces/free-slots",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 270,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 271,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 272,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 273,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 274,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 275,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 276,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses/1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 277,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/bitacoras",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 278,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/bitacoras/25/visar",
+    "method": "POST",
+    "status": 400,
+    "detail": "{\"detail\":\"INVALID_SESSION_STATE: Solo se pueden visar bitácoras de sesiones concluidas con bitácora registrada (estado actual: FINALIZADA).\"}"
+  },
+  {
+    "n": 279,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "console",
+    "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+    "n": 280,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/my-reservations",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 281,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/my-reservations",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 282,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "console",
+    "message": "[GSI_LOGGER]: google.accounts.id.initialize() is called multiple times. This could cause unexpected behavior and only the last initialized instance will be used."
+  },
+  {
+    "n": 283,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "failed",
+    "url": "https://accounts.google.com/gsi/button",
+    "error": "net::ERR_ABORTED"
+  },
+  {
+    "n": 284,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/gsi/button",
+    "method": "GET",
+    "status": 403
+  },
+  {
+    "n": 285,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "console",
+    "message": "Failed to load resource: the server responded with a status of 403 ()"
+  },
+  {
+    "n": 286,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "console",
+    "message": "[GSI_LOGGER]: The given origin is not allowed for the given client ID."
+  },
+  {
+    "n": 287,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/mentors",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 288,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 289,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 290,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/spaces/free-slots",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 291,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/spaces/free-slots",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 292,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "http",
+    "path": "/api/v1/spaces/import-schedule",
+    "method": "POST",
+    "status": 400,
+    "detail": "{\"detail\":\"Error al decodificar la estructura del libro Excel: File is not a zip file\"}"
+  },
+  {
+    "n": 293,
+    "entorno": "modelos",
+    "role": "admin",
+    "k": "console",
+    "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+    "n": 294,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 295,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 296,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 297,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 298,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 299,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 300,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/my-reservations",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 301,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/my-reservations",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 302,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/32/cancel",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 303,
+    "entorno": "modelos",
+    "role": "estudiante",
+    "k": "http",
+    "path": "/api/v1/bookings/my-reservations",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 304,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/auth/otp/request",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 305,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 306,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 307,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/bookings/requests",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 308,
+    "entorno": "modelos",
+    "role": "mentor",
+    "k": "http",
+    "path": "/api/v1/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 309,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/auth/otp/resend",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 310,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/auth/otp/verify",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 311,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 312,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 313,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/curriculum/courses",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 314,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 315,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 316,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 317,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/recommendations/offers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 318,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/consent/revoke",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "n": 319,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "http",
+    "path": "/api/v1/consent/status",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "n": 320,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "console",
+    "message": "[GSI_LOGGER]: google.accounts.id.initialize() is called multiple times. This could cause unexpected behavior and only the last initialized instance will be used."
+  },
+  {
+    "n": 321,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "console",
+    "message": "[GSI_LOGGER]: google.accounts.id.initialize() is called multiple times. This could cause unexpected behavior and only the last initialized instance will be used."
+  },
+  {
+    "n": 322,
+    "entorno": "modelos",
+    "role": "cuenta-estudiante",
+    "k": "failed",
+    "url": "https://accounts.google.com/gsi/button",
+    "error": "net::ERR_ABORTED"
+  }
+]

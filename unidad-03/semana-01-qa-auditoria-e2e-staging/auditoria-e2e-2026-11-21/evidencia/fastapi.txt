@@ -1,0 +1,37 @@
+api.log
+INFO:     loopback - "POST /api/v1/auth/otp/verify HTTP/1.1" 400 Bad Request
+INFO:     loopback - "GET /api/v1/bitacoras HTTP/1.1" 500 Internal Server Error
+Traceback (most recent call last):
+psycopg.errors.UndefinedColumn: column bitacoras_pedagogicas.id_mentor does not exist
+Traceback (most recent call last):
+  File "D:\sistema_web_p2p\aplicacion\backend\app\services\bitacora_service.py", line 682, in list_bitacoras
+sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedColumn) column bitacoras_pedagogicas.id_mentor does not exist
+INFO:     loopback - "GET /api/v1/certificates/summary HTTP/1.1" 500 Internal Server Error
+Traceback (most recent call last):
+psycopg.errors.UndefinedColumn: column bitacoras_pedagogicas.id_mentor does not exist
+Traceback (most recent call last):
+  File "D:\sistema_web_p2p\aplicacion\backend\app\services\certificate_service.py", line 78, in get_hours_summary
+sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedColumn) column bitacoras_pedagogicas.id_mentor does not exist
+INFO:     loopback - "GET /api/v1/certificates/summary HTTP/1.1" 500 Internal Server Error
+Traceback (most recent call last):
+psycopg.errors.UndefinedColumn: column bitacoras_pedagogicas.id_mentor does not exist
+Traceback (most recent call last):
+  File "D:\sistema_web_p2p\aplicacion\backend\app\services\certificate_service.py", line 78, in get_hours_summary
+sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedColumn) column bitacoras_pedagogicas.id_mentor does not exist
+api-orm.log
+INFO:     loopback - "POST /api/v1/spaces/import-schedule HTTP/1.1" 200 OK
+INFO:     loopback - "POST /api/v1/spaces/import-schedule HTTP/1.1" 200 OK
+INFO:     loopback - "POST /api/v1/spaces/import-schedule HTTP/1.1" 400 Bad Request
+INFO:     loopback - "POST /api/v1/sessions/5/survey HTTP/1.1" 403 Forbidden
+INFO:     loopback - "POST /api/v1/offers HTTP/1.1" 201 Created
+INFO:     loopback - "POST /api/v1/sessions/3/attendance/check-in HTTP/1.1" 200 OK
+INFO:     loopback - "POST /api/v1/sessions/4/bitacora HTTP/1.1" 201 Created
+INFO:     loopback - "POST /api/v1/offers HTTP/1.1" 201 Created
+INFO:     loopback - "POST /api/v1/sessions/5/survey HTTP/1.1" 201 Created
+INFO:     loopback - "POST /api/v1/sessions/5/survey HTTP/1.1" 409 Conflict
+INFO:     loopback - "POST /api/v1/bitacoras/25/visar HTTP/1.1" 400 Bad Request
+INFO:     loopback - "POST /api/v1/auth/otp/verify HTTP/1.1" 400 Bad Request
+api-reinicio.log
+INFO:     loopback - "POST /api/v1/offers HTTP/1.1" 201 Created
+INFO:     loopback - "POST /api/v1/bitacoras/25/visar HTTP/1.1" 400 Bad Request
+INFO:     loopback - "POST /api/v1/spaces/import-schedule HTTP/1.1" 400 Bad Request

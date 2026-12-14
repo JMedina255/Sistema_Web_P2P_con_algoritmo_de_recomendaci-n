@@ -1,0 +1,794 @@
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1953, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UndefinedColumn: column bitacoras_pedagogicas.id_mentor does not exist
+LINE 1: ...cas.id_sesion AS bitacoras_pedagogicas_id_sesion, bitacoras_...
+                                                             ^
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\applications.py", line 1194, in __call__
+    await super().__call__(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\routing.py", line 678, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 2809, in app
+    await route.handle(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1837, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 2892, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1848, in _handle_selected
+    await route.handle(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1837, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 2892, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1863, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1326, in handle
+    await effective_context.app(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 152, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 745, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 374, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2706, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1100, in run
+    result = context.run(func, *args)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+  File "D:\sistema_web_p2p\aplicacion\backend\app\api\v1\endpoints\bitacora.py", line 94, in list_bitacoras_admin
+    return BitacoraService.list_bitacoras(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        db=db,
+        ^^^^^^
+    ...<2 lines>...
+        is_admin=user.is_admin,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\app\services\bitacora_service.py", line 682, in list_bitacoras
+    bitacoras = db.query(BitacoraPedagogica).all()
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\query.py", line 2768, in all
+    return self._iter().all()  # type: ignore[return-value]
+           ~~~~~~~~~~^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\query.py", line 2921, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+                                                  ~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+        params,
+        ^^^^^^^
+        execution_options={"_sa_orm_load_options": self.load_options},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2473, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 316, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1458, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 533, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1678, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1832, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1972, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2342, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1953, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedColumn) column bitacoras_pedagogicas.id_mentor does not exist
+LINE 1: ...cas.id_sesion AS bitacoras_pedagogicas_id_sesion, bitacoras_...
+                                                             ^
+[SQL: SELECT bitacoras_pedagogicas.id_bitacora AS bitacoras_pedagogicas_id_bitacora, bitacoras_pedagogicas.id_sesion AS bitacoras_pedagogicas_id_sesion, bitacoras_pedagogicas.id_mentor AS bitacoras_pedagogicas_id_mentor, bitacoras_pedagogicas.temas_cubiertos AS bitacoras_pedagogicas_temas_cubiertos, bitacoras_pedagogicas.observaciones AS bitacoras_pedagogicas_observaciones, bitacoras_pedagogicas.nivel_dificultad AS bitacoras_pedagogicas_nivel_dificultad, bitacoras_pedagogicas.hash_firma AS bitacoras_pedagogicas_hash_firma, bitacoras_pedagogicas.horas_declaradas AS bitacoras_pedagogicas_horas_declaradas, bitacoras_pedagogicas.visado_administrador AS bitacoras_pedagogicas_visado_administrador, bitacoras_pedagogicas.created_at AS bitacoras_pedagogicas_created_at, asignaturas_1.id_asignatura AS asignaturas_1_id_asignatura, asignaturas_1.codigo_curso AS asignaturas_1_codigo_curso, asignaturas_1.nombre_curso AS asignaturas_1_nombre_curso, asignaturas_1.ciclo_plan AS asignaturas_1_ciclo_plan, asignaturas_1.creditos AS asignaturas_1_creditos, asignaturas_1.es_prioritaria AS asignaturas_1_es_prioritaria, asignaturas_1.factor_ponderacion AS asignaturas_1_factor_ponderacion, asignaturas_1.estado_activo AS asignaturas_1_estado_activo, asignaturas_1.created_at AS asignaturas_1_created_at, temas_conceptuales_1.id_tema AS temas_conceptuales_1_id_tema, temas_conceptuales_1.id_asignatura AS temas_conceptuales_1_id_asignatura, temas_conceptuales_1.nombre_tema AS temas_conceptuales_1_nombre_tema, temas_conceptuales_1.descripcion_silabo AS temas_conceptuales_1_descripcion_silabo, temas_conceptuales_1.unidad_silabica AS temas_conceptuales_1_unidad_silabica, temas_conceptuales_1.estado_activo AS temas_conceptuales_1_estado_activo, temas_conceptuales_1.created_at AS temas_conceptuales_1_created_at, sesiones_mentoria_1.id_sesion AS sesiones_mentoria_1_id_sesion, sesiones_mentoria_1.codigo_sesion AS sesiones_mentoria_1_codigo_sesion, sesiones_mentoria_1.mentor_email AS sesiones_mentoria_1_mentor_email, sesiones_mentoria_1.id_asignatura AS sesiones_mentoria_1_id_asignatura, sesiones_mentoria_1.id_tema AS sesiones_mentoria_1_id_tema, sesiones_mentoria_1.fecha_inicio AS sesiones_mentoria_1_fecha_inicio, sesiones_mentoria_1.duracion_minutos AS sesiones_mentoria_1_duracion_minutos, sesiones_mentoria_1.modalidad AS sesiones_mentoria_1_modalidad, sesiones_mentoria_1.aforo_maximo AS sesiones_mentoria_1_aforo_maximo, sesiones_mentoria_1.espacio_asignado AS sesiones_mentoria_1_espacio_asignado, sesiones_mentoria_1.notas_adicionales AS sesiones_mentoria_1_notas_adicionales, sesiones_mentoria_1.estado AS sesiones_mentoria_1_estado, sesiones_mentoria_1.quorumevaluated_at AS sesiones_mentoria_1_quorumevaluated_at, sesiones_mentoria_1.created_at AS sesiones_mentoria_1_created_at 
+FROM bitacoras_pedagogicas LEFT OUTER JOIN sesiones_mentoria AS sesiones_mentoria_1 ON sesiones_mentoria_1.id_sesion = bitacoras_pedagogicas.id_sesion LEFT OUTER JOIN asignaturas AS asignaturas_1 ON asignaturas_1.id_asignatura = sesiones_mentoria_1.id_asignatura LEFT OUTER JOIN temas_conceptuales AS temas_conceptuales_1 ON temas_conceptuales_1.id_tema = sesiones_mentoria_1.id_tema]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+
+
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1953, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UndefinedColumn: column bitacoras_pedagogicas.id_mentor does not exist
+LINE 1: ...cas.id_sesion AS bitacoras_pedagogicas_id_sesion, bitacoras_...
+                                                             ^
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\applications.py", line 1194, in __call__
+    await super().__call__(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\routing.py", line 678, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 2809, in app
+    await route.handle(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1837, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 2892, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1848, in _handle_selected
+    await route.handle(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1837, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 2892, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1863, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1326, in handle
+    await effective_context.app(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 152, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 745, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 374, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2706, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1100, in run
+    result = context.run(func, *args)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+  File "D:\sistema_web_p2p\aplicacion\backend\app\api\v1\endpoints\certificates.py", line 57, in get_certificate_hours_summary
+    return CertificateService.get_hours_summary(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        db=db,
+        ^^^^^^
+        mentor_email=target_email,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        periodo_academico=periodo_academico,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\app\services\certificate_service.py", line 78, in get_hours_summary
+    db.query(BitacoraPedagogica).filter(BitacoraPedagogica.id_mentor.ilike(clean_mentor)).all()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\query.py", line 2768, in all
+    return self._iter().all()  # type: ignore[return-value]
+           ~~~~~~~~~~^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\query.py", line 2921, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+                                                  ~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+        params,
+        ^^^^^^^
+        execution_options={"_sa_orm_load_options": self.load_options},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2473, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 316, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1458, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 533, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1678, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1832, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1972, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2342, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1953, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedColumn) column bitacoras_pedagogicas.id_mentor does not exist
+LINE 1: ...cas.id_sesion AS bitacoras_pedagogicas_id_sesion, bitacoras_...
+                                                             ^
+[SQL: SELECT bitacoras_pedagogicas.id_bitacora AS bitacoras_pedagogicas_id_bitacora, bitacoras_pedagogicas.id_sesion AS bitacoras_pedagogicas_id_sesion, bitacoras_pedagogicas.id_mentor AS bitacoras_pedagogicas_id_mentor, bitacoras_pedagogicas.temas_cubiertos AS bitacoras_pedagogicas_temas_cubiertos, bitacoras_pedagogicas.observaciones AS bitacoras_pedagogicas_observaciones, bitacoras_pedagogicas.nivel_dificultad AS bitacoras_pedagogicas_nivel_dificultad, bitacoras_pedagogicas.hash_firma AS bitacoras_pedagogicas_hash_firma, bitacoras_pedagogicas.horas_declaradas AS bitacoras_pedagogicas_horas_declaradas, bitacoras_pedagogicas.visado_administrador AS bitacoras_pedagogicas_visado_administrador, bitacoras_pedagogicas.created_at AS bitacoras_pedagogicas_created_at, asignaturas_1.id_asignatura AS asignaturas_1_id_asignatura, asignaturas_1.codigo_curso AS asignaturas_1_codigo_curso, asignaturas_1.nombre_curso AS asignaturas_1_nombre_curso, asignaturas_1.ciclo_plan AS asignaturas_1_ciclo_plan, asignaturas_1.creditos AS asignaturas_1_creditos, asignaturas_1.es_prioritaria AS asignaturas_1_es_prioritaria, asignaturas_1.factor_ponderacion AS asignaturas_1_factor_ponderacion, asignaturas_1.estado_activo AS asignaturas_1_estado_activo, asignaturas_1.created_at AS asignaturas_1_created_at, temas_conceptuales_1.id_tema AS temas_conceptuales_1_id_tema, temas_conceptuales_1.id_asignatura AS temas_conceptuales_1_id_asignatura, temas_conceptuales_1.nombre_tema AS temas_conceptuales_1_nombre_tema, temas_conceptuales_1.descripcion_silabo AS temas_conceptuales_1_descripcion_silabo, temas_conceptuales_1.unidad_silabica AS temas_conceptuales_1_unidad_silabica, temas_conceptuales_1.estado_activo AS temas_conceptuales_1_estado_activo, temas_conceptuales_1.created_at AS temas_conceptuales_1_created_at, sesiones_mentoria_1.id_sesion AS sesiones_mentoria_1_id_sesion, sesiones_mentoria_1.codigo_sesion AS sesiones_mentoria_1_codigo_sesion, sesiones_mentoria_1.mentor_email AS sesiones_mentoria_1_mentor_email, sesiones_mentoria_1.id_asignatura AS sesiones_mentoria_1_id_asignatura, sesiones_mentoria_1.id_tema AS sesiones_mentoria_1_id_tema, sesiones_mentoria_1.fecha_inicio AS sesiones_mentoria_1_fecha_inicio, sesiones_mentoria_1.duracion_minutos AS sesiones_mentoria_1_duracion_minutos, sesiones_mentoria_1.modalidad AS sesiones_mentoria_1_modalidad, sesiones_mentoria_1.aforo_maximo AS sesiones_mentoria_1_aforo_maximo, sesiones_mentoria_1.espacio_asignado AS sesiones_mentoria_1_espacio_asignado, sesiones_mentoria_1.notas_adicionales AS sesiones_mentoria_1_notas_adicionales, sesiones_mentoria_1.estado AS sesiones_mentoria_1_estado, sesiones_mentoria_1.quorumevaluated_at AS sesiones_mentoria_1_quorumevaluated_at, sesiones_mentoria_1.created_at AS sesiones_mentoria_1_created_at 
+FROM bitacoras_pedagogicas LEFT OUTER JOIN sesiones_mentoria AS sesiones_mentoria_1 ON sesiones_mentoria_1.id_sesion = bitacoras_pedagogicas.id_sesion LEFT OUTER JOIN asignaturas AS asignaturas_1 ON asignaturas_1.id_asignatura = sesiones_mentoria_1.id_asignatura LEFT OUTER JOIN temas_conceptuales AS temas_conceptuales_1 ON temas_conceptuales_1.id_tema = sesiones_mentoria_1.id_tema 
+WHERE bitacoras_pedagogicas.id_mentor ILIKE %(id_mentor_1)s::VARCHAR]
+[parameters: {'id_mentor_1': '[cuenta de prueba]'}]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+
+
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1953, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UndefinedColumn: column bitacoras_pedagogicas.id_mentor does not exist
+LINE 1: ...cas.id_sesion AS bitacoras_pedagogicas_id_sesion, bitacoras_...
+                                                             ^
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\applications.py", line 1194, in __call__
+    await super().__call__(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\routing.py", line 678, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 2809, in app
+    await route.handle(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1837, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 2892, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1848, in _handle_selected
+    await route.handle(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1837, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 2892, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1863, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1326, in handle
+    await effective_context.app(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 152, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 745, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\routing.py", line 374, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2706, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1100, in run
+    result = context.run(func, *args)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+  File "D:\sistema_web_p2p\aplicacion\backend\app\api\v1\endpoints\certificates.py", line 57, in get_certificate_hours_summary
+    return CertificateService.get_hours_summary(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        db=db,
+        ^^^^^^
+        mentor_email=target_email,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        periodo_academico=periodo_academico,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\app\services\certificate_service.py", line 78, in get_hours_summary
+    db.query(BitacoraPedagogica).filter(BitacoraPedagogica.id_mentor.ilike(clean_mentor)).all()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\query.py", line 2768, in all
+    return self._iter().all()  # type: ignore[return-value]
+           ~~~~~~~~~~^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\query.py", line 2921, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+                                                  ~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+        params,
+        ^^^^^^^
+        execution_options={"_sa_orm_load_options": self.load_options},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2473, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 316, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1458, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 533, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1678, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1832, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1972, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2342, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1953, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedColumn) column bitacoras_pedagogicas.id_mentor does not exist
+LINE 1: ...cas.id_sesion AS bitacoras_pedagogicas_id_sesion, bitacoras_...
+                                                             ^
+[SQL: SELECT bitacoras_pedagogicas.id_bitacora AS bitacoras_pedagogicas_id_bitacora, bitacoras_pedagogicas.id_sesion AS bitacoras_pedagogicas_id_sesion, bitacoras_pedagogicas.id_mentor AS bitacoras_pedagogicas_id_mentor, bitacoras_pedagogicas.temas_cubiertos AS bitacoras_pedagogicas_temas_cubiertos, bitacoras_pedagogicas.observaciones AS bitacoras_pedagogicas_observaciones, bitacoras_pedagogicas.nivel_dificultad AS bitacoras_pedagogicas_nivel_dificultad, bitacoras_pedagogicas.hash_firma AS bitacoras_pedagogicas_hash_firma, bitacoras_pedagogicas.horas_declaradas AS bitacoras_pedagogicas_horas_declaradas, bitacoras_pedagogicas.visado_administrador AS bitacoras_pedagogicas_visado_administrador, bitacoras_pedagogicas.created_at AS bitacoras_pedagogicas_created_at, asignaturas_1.id_asignatura AS asignaturas_1_id_asignatura, asignaturas_1.codigo_curso AS asignaturas_1_codigo_curso, asignaturas_1.nombre_curso AS asignaturas_1_nombre_curso, asignaturas_1.ciclo_plan AS asignaturas_1_ciclo_plan, asignaturas_1.creditos AS asignaturas_1_creditos, asignaturas_1.es_prioritaria AS asignaturas_1_es_prioritaria, asignaturas_1.factor_ponderacion AS asignaturas_1_factor_ponderacion, asignaturas_1.estado_activo AS asignaturas_1_estado_activo, asignaturas_1.created_at AS asignaturas_1_created_at, temas_conceptuales_1.id_tema AS temas_conceptuales_1_id_tema, temas_conceptuales_1.id_asignatura AS temas_conceptuales_1_id_asignatura, temas_conceptuales_1.nombre_tema AS temas_conceptuales_1_nombre_tema, temas_conceptuales_1.descripcion_silabo AS temas_conceptuales_1_descripcion_silabo, temas_conceptuales_1.unidad_silabica AS temas_conceptuales_1_unidad_silabica, temas_conceptuales_1.estado_activo AS temas_conceptuales_1_estado_activo, temas_conceptuales_1.created_at AS temas_conceptuales_1_created_at, sesiones_mentoria_1.id_sesion AS sesiones_mentoria_1_id_sesion, sesiones_mentoria_1.codigo_sesion AS sesiones_mentoria_1_codigo_sesion, sesiones_mentoria_1.mentor_email AS sesiones_mentoria_1_mentor_email, sesiones_mentoria_1.id_asignatura AS sesiones_mentoria_1_id_asignatura, sesiones_mentoria_1.id_tema AS sesiones_mentoria_1_id_tema, sesiones_mentoria_1.fecha_inicio AS sesiones_mentoria_1_fecha_inicio, sesiones_mentoria_1.duracion_minutos AS sesiones_mentoria_1_duracion_minutos, sesiones_mentoria_1.modalidad AS sesiones_mentoria_1_modalidad, sesiones_mentoria_1.aforo_maximo AS sesiones_mentoria_1_aforo_maximo, sesiones_mentoria_1.espacio_asignado AS sesiones_mentoria_1_espacio_asignado, sesiones_mentoria_1.notas_adicionales AS sesiones_mentoria_1_notas_adicionales, sesiones_mentoria_1.estado AS sesiones_mentoria_1_estado, sesiones_mentoria_1.quorumevaluated_at AS sesiones_mentoria_1_quorumevaluated_at, sesiones_mentoria_1.created_at AS sesiones_mentoria_1_created_at 
+FROM bitacoras_pedagogicas LEFT OUTER JOIN sesiones_mentoria AS sesiones_mentoria_1 ON sesiones_mentoria_1.id_sesion = bitacoras_pedagogicas.id_sesion LEFT OUTER JOIN asignaturas AS asignaturas_1 ON asignaturas_1.id_asignatura = sesiones_mentoria_1.id_asignatura LEFT OUTER JOIN temas_conceptuales AS temas_conceptuales_1 ON temas_conceptuales_1.id_tema = sesiones_mentoria_1.id_tema 
+WHERE bitacoras_pedagogicas.id_mentor ILIKE %(id_mentor_1)s::VARCHAR]
+[parameters: {'id_mentor_1': '[cuenta de prueba]'}]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+
+
+Traceback (most recent call last):
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1953, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UndefinedColumn: column "id_mentor" of relation "bitacoras_pedagogicas" does not exist
+LINE 1: INSERT INTO bitacoras_pedagogicas (id_sesion, id_mentor, tem...
+                                                      ^
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\sistema_web_p2p\aplicacion\backend\seed_expo_showcase.py", line 649, in <module>
+    seed_expo_dataset()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\sistema_web_p2p\aplicacion\backend\seed_expo_showcase.py", line 374, in seed_expo_dataset
+    db.commit()
+    ~~~~~~~~~^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2095, in commit
+    trans.commit(_to_root=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>", line 2, in commit
+    return target(fn, self, _to_root=_to_root)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1330, in commit
+    self._prepare_impl()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>", line 2, in _prepare_impl
+    return target(fn, self)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1304, in _prepare_impl
+    self.session.flush()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4536, in flush
+    self._flush(objects)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>", line 2, in _flush
+    return target(fn, self, objects=objects)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4679, in _flush
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4640, in _flush
+    flush_context.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 467, in execute
+    rec.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 643, in execute
+    util.preloaded.orm_persistence._save_obj(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.mapper,
+        ^^^^^^^^^^^^
+        uow.states_for_mapper_hierarchy(self.mapper, False, False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        uow,
+        ^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 92, in _save_obj
+    _emit_insert_statements(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        base_mapper,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        insert,
+        ^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1237, in _emit_insert_statements
+    result = connection.execute(
+        statement,
+        params,
+        execution_options=execution_options,
+    )
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1458, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 533, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1678, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1832, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1972, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2342, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1953, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sistema_web_p2p\aplicacion\backend\.venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedColumn) column "id_mentor" of relation "bitacoras_pedagogicas" does not exist
+LINE 1: INSERT INTO bitacoras_pedagogicas (id_sesion, id_mentor, tem...
+                                                      ^
+[SQL: INSERT INTO bitacoras_pedagogicas (id_sesion, id_mentor, temas_cubiertos, observaciones, nivel_dificultad, hash_firma, horas_declaradas, visado_administrador, created_at) VALUES (%(id_sesion)s::INTEGER, %(id_mentor)s::VARCHAR, %(temas_cubiertos)s::JSON, %(observaciones)s::VARCHAR, %(nivel_dificultad)s::VARCHAR, %(hash_firma)s::VARCHAR, %(horas_declaradas)s, %(visado_administrador)s, %(created_at)s::TIMESTAMP WITH TIME ZONE) RETURNING bitacoras_pedagogicas.id_bitacora]
+[parameters: {'id_sesion': 6, 'id_mentor': '[cuenta de prueba]', 'temas_cubiertos': Json([9, 10]), 'observaciones': 'Sesión formativa concluida exitosamente con participación activa de los estudiantes inscritos.', 'nivel_dificultad': 'Medio', 'hash_firma': 'hash_expo_survey_6', 'horas_declaradas': 1.0, 'visado_administrador': False, 'created_at': datetime.datetime(2026, 11, 21, 6, 7, 1, 75322, tzinfo=datetime.timezone.utc)}]
+(Background on this error at: https://sqlalche.me/e/21/f405)
