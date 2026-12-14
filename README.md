@@ -121,3 +121,21 @@ La **Unidad II** concentra todos los entregables, bitácoras de sprint, evidenci
 | **06.1** | Video de funcionalidad | [`unidad-02/semana-06-1-video-funcionalidad/`](unidad-02/semana-06-1-video-funcionalidad/) |
 | **06.2** | Informe GitHub | [`unidad-02/semana-06-2-informe-github/`](unidad-02/semana-06-2-informe-github/) |
 | **06** | Sprints 07 y 08 | [`unidad-02/semana-06-sprints-07-08/`](unidad-02/semana-06-sprints-07-08/) |
+
+---
+
+## 📁 Unidad III: Aseguramiento de Calidad, Consolidación Documental y Sustentación Final
+
+La **Unidad III** reúne el cierre integral del proyecto: evidencias QA y pruebas E2E con Playwright sobre PostgreSQL/Supabase, endurecimiento de *staging*, consolidación del **SRS v4.0** con sus 24 narrativas homologadas y diagramas UML, diccionario de datos V2, estándares de programación y la presentación ejecutiva final con 19 diagramas verificados contra el código fuente.
+
+* **Índice Completo de Actividades:** [`unidad-03/`](unidad-03/)
+* **Manifiesto de Trazabilidad y Hashes (Unidad III):** [`unidad-03/MANIFIESTO_UNIDAD_03.md`](unidad-03/MANIFIESTO_UNIDAD_03.md)
+
+### 📋 Cuadro Resumen de Entregables — Unidad III
+
+| Semana | Actividad Académica | Enlace a la Carpeta |
+| :---: | :--- | :--- |
+| **01** | QA, Auditoría E2E y Hardening de Staging | [`unidad-03/semana-01-qa-auditoria-e2e-staging/`](unidad-03/semana-01-qa-auditoria-e2e-staging/) |
+| **02** | Consolidación SRS v4.0, 24 Narrativas y UML | [`unidad-03/semana-02-srs-v4-narrativas-uml/`](unidad-03/semana-02-srs-v4-narrativas-uml/) |
+| **03** | Perfil Administrador, Diccionario V2 y Estándares | [`unidad-03/semana-03-perfil-admin-diccionario-estandares/`](unidad-03/semana-03-perfil-admin-diccionario-estandares/) |
+| **04** | Portabilidad y Sustentación Final SRS–SAD | [`unidad-03/semana-04-portabilidad-sustentacion-final/`](unidad-03/semana-04-portabilidad-sustentacion-final/) |
